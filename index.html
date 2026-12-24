@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Le refuge des animaux</title>
-<meta name="claude:search" content="Jeu de maths animé en français pour enfants de primaire, avec multiplications, divisions et géométrie, en trois niveaux de difficulté. L'enfant nourrit des animaux, partage la nourriture, éclate des ballons, construit des enclos et complète des symétries, puis accueille un nouvel animal dans son refuge. Décor illustré de prairie avec grange, collines et animaux dessinés. Jeu éducatif, calcul mental, CE1, CE2, CM1.">
+<meta name="claude:search" content="Jeu de maths animé en français pour enfants de primaire, avec multiplications, divisions, géométrie et jeux de logique, en trois niveaux de difficulté. L'enfant nourrit des animaux, partage la nourriture, éclate des ballons, construit des enclos, résout des sudokus d'animaux, des énigmes et des chemins à programmer, puis accueille un nouvel animal dans son refuge. Décor illustré de prairie avec grange, collines et animaux dessinés. Jeu éducatif, calcul mental, CE1, CE2, CM1.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -67,6 +67,19 @@ h1{margin:0;font-weight:800;font-size:clamp(36px,7vw,64px);line-height:1;text-al
 #rug.ver::after{left:calc(50% - 4px);width:8px;top:-8px;bottom:-8px}#rug.hor::after{top:calc(50% - 4px);height:8px;left:-8px;right:-8px}
 #rug .clue,#cook .clue{box-shadow:inset 0 0 0 5px var(--coral)}
 .bad{animation:shake .5s 2}
+#row{display:grid;gap:8px;justify-content:center}#row>div{width:var(--s);height:var(--s);background:var(--paper);border-radius:22%;display:grid;place-items:center;box-shadow:0 5px 0 #0003}
+#row svg{width:calc(var(--s)*.72);height:calc(var(--s)*.76)}#row b{font-size:calc(var(--s)*.42);font-weight:800;line-height:1}#row .hole{background:var(--sunny)}#row .found{background:var(--sunny)}
+#pals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pals button{width:clamp(48px,13vw,78px);height:clamp(54px,14vw,84px);background:var(--paper);border-radius:18px;box-shadow:0 5px 0 #0003;display:grid;place-items:center;padding:5px}#pals svg{width:100%;height:100%;pointer-events:none}#pals .no{opacity:.35}
+#lines{background:var(--paper);border-radius:24px;padding:8px 16px;box-shadow:0 6px 0 #0003}#lines>div{display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*.14);height:calc(var(--s)*1.35);font-size:calc(var(--s)*.72);font-weight:800}#lines svg{width:var(--s);height:var(--s)}#lines .ask{background:var(--sunny);border-radius:18px;margin-inline:-8px}
+#sudo{display:grid;grid-template-columns:repeat(var(--n),var(--s));grid-auto-rows:var(--s);background:#8a5325;padding:7px;border-radius:16px;box-shadow:0 7px 0 #0003}
+#sudo button{background:#fffaf0;border:1px solid #d9b98a;display:grid;place-items:center}#sudo button:disabled{background:#f3dfba;cursor:default}#sudo .bl{border-left:5px solid #8a5325}#sudo .bt{border-top:5px solid #8a5325}#sudo svg{width:calc(var(--s)*.7);height:calc(var(--s)*.78);pointer-events:none}#sudo svg *,#rue span svg *{animation:none}
+#sudo .sel{background:var(--sunny)}#sudo .dup{background:#ff9d8f}
+#rue{display:flex;flex-direction:column;align-items:center;gap:12px}#rue ul{margin:0;padding:8px 18px;list-style:none;background:var(--paper);border-radius:18px;font-size:clamp(16px,2.6vw,21px);line-height:1.3}#rue li+li{border-top:2px solid #eadfca}#rue .bad{color:#b3200f;animation:side .45s 2}@keyframes side{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#rue>div{display:flex;gap:8px}#rue button{width:var(--s);height:calc(var(--s)*1.24);position:relative;border-radius:14px}#rue button>svg{width:100%}#rue .sel{background:var(--sunny)}#rue span{position:absolute;bottom:3%;left:22%;width:56%;pointer-events:none}
+#plan{display:grid;grid-template-columns:repeat(var(--c),var(--s));grid-auto-rows:var(--s);position:relative;border-radius:14px;box-shadow:0 0 0 8px #8a5325,0 14px 0 #0003;background:#7ccb7a}#plan>div:not(#hero){border:1px solid #fff8;display:grid;place-items:center}#plan>div>svg{width:calc(var(--s)*.72);height:calc(var(--s)*.76)}#plan .clue{background:#ffe89a}
+#hero{position:absolute;width:var(--s);height:var(--s);display:grid;place-items:center;transition:left .32s,top .32s}
+#prog{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}#prog i{width:clamp(24px,5vw,38px);height:clamp(24px,5vw,38px);border-radius:9px;background:#eadfca;color:var(--ink);padding:4px}#prog .on{background:var(--coral);color:#fff}
+#pad.nav{color:var(--ink)}#pad.nav .ok{font-size:clamp(15px,3.4vw,22px)}
 #cook{display:grid;gap:10px;justify-content:center}#cook button{background:#fffaf0cc;border-radius:22px;border:5px solid #0000;height:calc(var(--s) + 26px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(13px,calc(var(--s)*.12),17px);line-height:1.05}
 #cook svg{width:calc(var(--s) - 26px);flex:none}#cook span{min-height:1.05em;font-weight:600;letter-spacing:-.4px}#cook [aria-pressed=true]{border-color:var(--coral);background:#fff}
 #crate{width:104px}
@@ -93,7 +106,7 @@ h1{margin:0;font-weight:800;font-size:clamp(36px,7vw,64px);line-height:1;text-al
 @keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
 @keyframes pop{from{transform:scale(0)}70%{transform:scale(1.18)}}
 [hidden]{display:none!important}
-@media(max-width:420px){.seg button{font-size:15px;padding-inline:8px}}
+@media(max-width:420px){.seg{flex-wrap:wrap;justify-content:center}.seg button{font-size:15px;padding-inline:8px}#mode{max-width:290px}}
 @media(max-height:560px){#sign{min-height:60px;padding:4px 20px}#foot{min-height:66px}#pad button{height:42px}.pal{width:50px}.ans{height:58px}#eq{font-size:32px}#app{gap:6px;padding-block:6px 10px}#crate{width:70px}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bal{bottom:var(--b)}}
 </style></head><body>
@@ -112,7 +125,7 @@ h1{margin:0;font-weight:800;font-size:clamp(36px,7vw,64px);line-height:1;text-al
 <div id="app">
 <div id="bar"><button class="ico" id="back" aria-label="Retour au refuge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8M6 10v10h12V10"/></svg></button><div id="meter" role="img"></div><button class="ico" id="hint" aria-label="Aide" hidden>?</button><button class="ico" id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#2b2140"/><path id="waves" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path id="mute" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button></div>
 <main id="home"><h1>Le refuge des animaux</h1><div id="folk"></div>
-<div class="seg" id="mode" role="group" aria-label="Exercices"><button data-v="mix">Mélange</button><button data-v="mul">Multiplier</button><button data-v="div">Diviser</button><button data-v="geo">Géométrie</button></div>
+<div class="seg" id="mode" role="group" aria-label="Exercices"><button data-v="mix">Mélange</button><button data-v="mul">Multiplier</button><button data-v="div">Diviser</button><button data-v="geo">Géométrie</button><button data-v="log">Logique</button></div>
 <div class="seg" id="lvl" role="group" aria-label="Difficulté"><button data-v="0">Facile</button><button data-v="1">Moyen</button><button data-v="2">Expert</button></div>
 <button class="big" id="go">Jouer</button></main>
 <section id="game" hidden style="display:contents"><div id="sign" aria-live="polite"><div id="say"></div><div id="eq"></div></div><div id="stage"></div><div id="foot"></div></section>
@@ -162,7 +175,7 @@ const S={pop:(i=0)=>tone(420+i*50,0,.12,'sine',.2,820+i*50),win:()=>[523,659,784
 
 /* ---------- Sauvegarde sur l'appareil ---------- */
 let save={folk:[{k:'lapin',n:'Caramel'}],m:'mix',lv:1,sound:true};
-try{const s=JSON.parse(localStorage.refuge);if(Array.isArray(s.folk))save={...save,...s,folk:s.folk.filter(f=>K[f.k])};if(!['mix','mul','div','geo'].includes(save.m))save.m='mix';if(![0,1,2].includes(save.lv))save.lv=1}catch{}
+try{const s=JSON.parse(localStorage.refuge);if(Array.isArray(s.folk))save={...save,...s,folk:s.folk.filter(f=>K[f.k])};if(!['mix','mul','div','geo','log'].includes(save.m))save.m='mix';if(![0,1,2].includes(save.lv))save.lv=1}catch{}
 const keep=()=>{try{localStorage.refuge=JSON.stringify(save)}catch{}};
 sound=save.sound;
 
@@ -174,7 +187,7 @@ async function fly(html,from,to,delay,size){if(calm)return;const e=document.crea
 
 /* ---------- Accueil ---------- */
 let run=0;
-function home(){run++;document.body.className='';$('home').hidden=false;$('game').hidden=true;$('back').hidden=$('hint').hidden=true;keyFn=hintFn=null;$('meter').innerHTML='';
+function home(){run++;document.body.className='';$('home').hidden=false;$('game').hidden=true;$('back').hidden=$('hint').hidden=true;keyFn=hintFn=refit=null;$('stage').innerHTML='';$('meter').innerHTML='';
 $('folk').replaceChildren(...save.folk.slice(-10).map(f=>{const b=document.createElement('button');b.innerHTML=beast(f.k)+'<span></span>';b.lastChild.textContent=f.n;b.onclick=()=>{replay(b.firstChild,'hop');S.hi()};return b}));
 seg()}
 function seg(){for(const [i,k] of [['mode','m'],['lvl','lv']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===String(save[k]))}
@@ -185,7 +198,7 @@ $('back').onclick=home;$('go').onclick=()=>{S.win();level()};
 
 /* ---------- Partie ---------- */
 const N=8,LV=()=>save.lv;
-const PLAN={mix:['mul','div','build','bal','sym','div','shape','mul'],mul:['mul','mul','bal','mul','mul','bal','mul','bal'],div:['div','div','bal','div','div','bal','div','bal'],geo:['shape','build','sym','shape','build','sym','build','sym']};
+const PLAN={mix:['mul','div','suite','build','bal','log','geo2','mul'],log:['suite','sudo','route','enigme','maison','suite','route','maison'],mul:['mul','mul','bal','mul','mul','bal','mul','bal'],div:['div','div','bal','div','div','bal','div','bal'],geo:['shape','build','sym','shape','build','sym','build','sym']};
 const between=(a,b)=>a+R(b-a+1),any=a=>a[R(a.length)],FEM=/^(carottes|framboises|noisettes|pommes)$/;
 const des=k=>/^[éh]/.test(k)?`d’${k}`:`de ${k}`;
 function pair(){const l=LV(),t=any([[2,3,4,5],[3,4,6,7,8,9],[6,7,8,9]][l]),k=between(l?3:2,9);return R(2)?[t,k]:[k,t]}
@@ -225,7 +238,7 @@ const fill=(p,f,b)=>{const t=p.querySelector('.tray');t.style.setProperty('--c',
 const noTally=()=>document.querySelectorAll('.tally').forEach(e=>e.remove());
 let keyFn=null,hintFn=null;
 $('hint').onclick=()=>{S.pop();if(hinted&&$('say').textContent===hinted){hinted='';say(quest)}else help1()};
-addEventListener('keydown',e=>{if(!keyFn||e.ctrlKey||e.metaKey||e.target.closest?.('#bar'))return;const k=e.key==='Enter'?'OK':e.key==='Backspace'?'del':/^\d$/.test(e.key)?e.key:'';if(k){e.preventDefault();keyFn(k)}});
+addEventListener('keydown',e=>{if(!keyFn||e.ctrlKey||e.metaKey||e.target.closest?.('#bar'))return;const k=e.key==='Enter'?'OK':e.key==='Backspace'?'del':/^\d$/.test(e.key)&&!keyFn.arrows||keyFn.arrows&&/^Arrow/.test(e.key)?e.key:'';if(k){e.preventDefault();keyFn(k)}});
 
 /* Attend la bonne réponse. Niveau facile : 4 choix. Sinon : pavé numérique. */
 function answer(v,id,wrong){let tries=0;return new Promise(res=>{const foot=$('foot'),end=()=>{keyFn=null;foot.onclick=null;foot.innerHTML='';res(!tries)};
@@ -244,11 +257,11 @@ function counter(a,b,id,pl){let busy=false;return async()=>{if(busy)return;busy=
 
 async function level(){const id=++run,plan=PLAN[save.m],seen=new Set,q=plan.map(g=>{let t,n=0;do t=GEN[g]();while(seen.has(t.id)&&n++<40);seen.add(t.id);return{...t,g}}),missed=new Set,kinds=mix(Object.keys(K));let first=0;
 document.body.className='play';$('home').hidden=true;$('game').hidden=false;$('back').hidden=$('hint').hidden=false;$('meter').innerHTML=heart.repeat(N);
-for(let i=0;i<N;i++){$('meter').setAttribute('aria-label',`${i} défis sur ${N}`);const t=q[i];setEq('');hintFn=null;quest=hinted='';
+for(let i=0;i<N;i++){$('meter').setAttribute('aria-label',`${i} défis sur ${N}`);const t=q[i];setEq('');hintFn=refit=null;quest=hinted='';
 const ok=await t.f(t,kinds[i%kinds.length],id);if(id!==run)return;keyFn=null;
 if(ok)first++;else{missed.add(t.rev);const j=q.findIndex((x,j)=>j>i+1&&x.g===t.g);if(j>0&&/mul|div|bal/.test(t.g))q[j]=t}
 $('meter').children[i].classList.add('on')}
-hintFn=null;$('hint').hidden=true;finale(id,first,[...missed])}
+hintFn=refit=null;$('hint').hidden=true;finale(id,first,[...missed])}
 
 function fit(n){const g=10,W=$('stage').clientWidth-8,H=$('stage').clientHeight-6;let best=[0,1];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-g*(c-1))/c,(H-g*(r-1))/r/1.32,190);if(w>best[0])best=[w,c]}
 const h=$('herd');if(!h)return;h.style.cssText+=`;--w:${best[0]}px;--g:${g}px;grid-template-columns:repeat(${best[1]},var(--w))`}
@@ -367,6 +380,109 @@ tries++;S.no();extra.forEach(b=>replay(b,'bad'));say((extra.length?`${extra.leng
 if(id!==run)return;$('cook').onclick=null;B.forEach((b,i)=>{b.className='';b.lastChild.textContent=L[i].n;if(t.ok(L[i]))replay(b.firstChild,'hop')});await geoWin(id);await wait(1300);return!tries}
 function fitCook(){const c=$('cook');if(!c)return;const n=c.children.length,W=$('stage').clientWidth-8,H=$('stage').clientHeight-8;let b=[0,1];for(let k=2;k<=n;k++){const r=Math.ceil(n/k),w=Math.min((W-10*(k-1))/k,(H-10*(r-1))/r-26,190);if(w>b[0])b=[w,k]}c.style.gridTemplateColumns=`repeat(${b[1]},${b[0]}px)`;c.style.setProperty('--s',b[0]+'px')}
 
+/* ---------- Logique ---------- */
+let refit=null;const layout=f=>{refit=f;f()};
+const elide=k=>k[0]==='é',le=k=>elide(k)?'l’'+k:'le '+k,Le=k=>elide(k)?'L’'+k:'Le '+k,du=k=>elide(k)?'de l’'+k:'du '+k;
+/* Une suite se lit de gauche à droite : le moins de lignes possible, avec des cases d'au moins 44 px */
+const bestCell=(n,w,h)=>{for(let c=n;c>1;c--){const r=Math.ceil(n/c),s=Math.floor(Math.min((w-8*(c-1))/c,(h-8*(r-1))/r,120));if(s>=(c===n?44:52)||c===2)return[s,c]}};
+const palette=(ks,pick)=>{$('foot').innerHTML=`<div id="pals">${ks.map(k=>`<button data-k="${k}" aria-label="${k}">${beast(k)}</button>`).join('')}</div>`;$('foot').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)pick(k)}};
+Object.assign(GEN,{
+geo2(){return GEN[any(['sym','shape'])]()},
+log(){return GEN[any(['suite','sudo','maison','route','enigme'])]()},
+suite(){const l=LV();if(R(3)<[2,1,0][l]+(l===2&&!R(2)?1:0)){const pool=mix([...Object.keys(K).map(k=>beast(k)),...Object.keys(F).map(food)]).slice(0,4),u=any(l?[[0,1,2,1],[0,0,1,2],[0,1,1,2],[0,1,0,2]]:[[0,1],[0,0,1],[0,1,1],[0,1,2]]),n=l?10:8,hole=l?between(5,9):7,s=Array.from({length:n},(_,i)=>u[i%u.length]);
+return{f:suite,pics:pool,s,hole,v:s[hole],id:'p'+u+hole+Math.random(),rev:'les suites logiques',h:'Dis la suite à voix haute, comme une chanson. À quel moment recommence-t-elle ?'}}
+let s,f,h,n=5;const k=l?between(4,9):any([2,3,5,10]),st=between(1,l?20:9);
+if(!l){s=st;f=x=>x+k;h='De combien avance-t-on à chaque bond ?'}
+else if(l===1){const c=R(3);if(c===0){s=st;f=x=>x+k;h='De combien avance-t-on à chaque bond ?'}else if(c===1){s=k*6+R(12);f=x=>x-k;h='La suite descend. De combien recule-t-on à chaque bond ?'}else{s=between(2,6);f=x=>x*2;h='Compare chaque nombre avec le double du précédent.'}}
+else{const c=R(4),b=between(2,4);if(c===0){s=st;n=6;f=(x,i)=>i%2?x-b:x+k;h='Il y a deux bonds différents qui se répètent : un qui avance, un qui recule.'}else if(c===1){s=st;f=(x,i)=>x+i+1;h='Les bonds grandissent. Écris de combien on avance à chaque fois.'}else if(c===2){s=between(1,3);n=4;f=x=>x*3;h='Chaque nombre est obtenu en multipliant le précédent. Par combien ?'}else{s=between(1,5);n=5;f=x=>x*2+1;h='Prends le double du nombre, puis ajoute un petit quelque chose.'}}
+const a=[s];for(let i=0;i<n;i++)a.push(f(a[i],i));return{f:suite,s:a,hole:n,v:a[n],h,id:'n'+a,rev:`la suite ${a.join(', ')}`}},
+enigme(){const l=LV(),fs=mix(Object.keys(F)),[a,b,c]=mix([2,3,4,5,6,7,8,9]).slice(0,3),[A,B,C]=fs;let L,ask,v,h;
+if(!l){L=[[[A,'+',A],2*a],[[A,'+',B],a+b]];ask=[B];v=b;h='Commence par la première ligne : deux fois le même nombre.'}
+else if(l===1){L=[[[A,'+',A,'+',A],3*a],[[A,'+',B,'+',B],a+2*b],[[B,'+',C],b+c]];ask=[C];v=c;h='Commence par la première ligne : trois fois le même nombre. Puis descends ligne par ligne.'}
+else{L=[[[A,'+',A,'+',A],3*a],[[A,'×',B],a*b],[[B,'+',C,'+',C],b+2*c]];ask=[A,'+',B,'+',C];v=a+b+c;h='Trouve la valeur de chaque aliment, ligne par ligne, avant de tout additionner.'}
+return{f:enigme,L,ask,v,h,id:'e'+a+b+c,rev:'les énigmes à symboles'}},
+sudo(){const l=LV(),n=l<2?4:6,bw=l<2?2:3,bh=2,ks=mix(Object.keys(K)).slice(0,n),rows=mix(l<2?[0,1]:[0,1,2]).flatMap(b=>mix([0,1]).map(r=>b*2+r)),cs=mix(l<2?[0,1]:[0,1]).flatMap(b=>mix(l<2?[0,1]:[0,1,2]).map(c=>b*bw+c));
+const sol=rows.flatMap(r=>cs.map(c=>(bw*(r%bh)+Math.floor(r/bh)+c)%n)),g=[...sol];
+const can=(g,i)=>{const r=Math.floor(i/n),c=i%n,o=[];for(let v=0;v<n;v++){let ok=true;for(let j=0;j<n*n&&ok;j++)if(j!==i&&g[j]===v){const R=Math.floor(j/n),C=j%n;if(R===r||C===c||Math.floor(R/bh)===Math.floor(r/bh)&&Math.floor(C/bw)===Math.floor(c/bw))ok=false}if(ok)o.push(v)}return o};
+const count=g=>{let bi=-1,bo;for(let i=0;i<g.length;i++)if(g[i]<0){const o=can(g,i);if(bi<0||o.length<bo.length){bi=i;bo=o}}if(bi<0)return 1;let t=0;for(const v of bo){g[bi]=v;t+=count(g);g[bi]=-1;if(t>1)break}return t};
+let left=[5,9,16][l];for(const i of mix(sol.map((_,i)=>i))){if(!left)break;const v=g[i];g[i]=-1;if(count([...g])===1)left--;else g[i]=v}
+return{f:sudo,n,bw,bh,ks,sol,grid:g,can,id:'u'+Math.random(),rev:'la grille des animaux'}},
+maison(){const l=LV(),n=3+l,ks=mix(Object.keys(K)).slice(0,n),sol=mix(ks),pos=(p,k)=>p.indexOf(k),C=[];
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])),all=perms(ks);
+for(const a of ks){if(!l)C.push([`${Le(a)} habite la maison ${pos(sol,a)+1}.`,p=>pos(p,a)===pos(sol,a)]);
+C.push([`${Le(a)} habite à un bout de la rue.`,p=>pos(p,a)===0||pos(p,a)===n-1],[`${Le(a)} n’habite pas à un bout de la rue.`,p=>pos(p,a)>0&&pos(p,a)<n-1]);
+for(let h=0;h<n;h++)C.push([`${Le(a)} n’habite pas la maison ${h+1}.`,p=>pos(p,a)!==h]);
+for(const b of ks)if(a!==b){C.push([`${Le(a)} habite quelque part à gauche ${du(b)}.`,p=>pos(p,a)<pos(p,b)]);if(l<2)C.push([`${Le(a)} habite juste à droite ${du(b)}.`,p=>pos(p,a)===pos(p,b)+1]);
+if(a<b)C.push([`${Le(a)} et ${le(b)} sont voisins.`,p=>Math.abs(pos(p,a)-pos(p,b))===1],[`${Le(a)} et ${le(b)} ne sont pas voisins.`,p=>Math.abs(pos(p,a)-pos(p,b))>1])}}
+let cl=null;for(let e=0;e<8;e++){let S=all,k=[];for(const c of mix(C.filter(c=>c[1](sol)))){const t=S.filter(c[1]);if(t.length<S.length){S=t;k.push(c)}if(S.length===1)break}
+for(const c of [...k]){const r=k.filter(x=>x!==c);if(all.filter(p=>r.every(x=>x[1](p))).length===1)k=r}
+if(!cl||k.length<cl.length)cl=k}/* on garde l'enquête la plus courte */
+return{f:maison,n,ks,sol,cl,id:'h'+Math.random(),rev:'les enquêtes'}},
+route(){const l=LV(),C=[4,5,6][l],W=[4,5,5][l],lo=[4,6,8][l],hi=[5,8,11][l],D={ArrowUp:-C,ArrowDown:C,ArrowLeft:-1,ArrowRight:1};
+const step=(p,d)=>d==='ArrowLeft'&&p%C===0||d==='ArrowRight'&&p%C===C-1?-1:p+D[d]>=0&&p+D[d]<C*W?p+D[d]:-1;
+for(;;){const c=mix(Array.from({length:C*W},(_,i)=>i)),st=c[0],goal=c[1],mid=l===2?c[2]:null,rocks=new Set(c.slice(3,3+[4,8,9][l]));
+const path=(a,b,no)=>{const q=[[a,[]]],s=new Set([a,no]);while(q.length){const[p,w]=q.shift();if(p===b)return w;for(const d in D){const x=step(p,d);if(x>=0&&!s.has(x)&&!rocks.has(x)){s.add(x);q.push([x,[...w,d]])}}}};
+const p=mid===null?path(st,goal):(()=>{const x=path(st,mid,goal),y=path(mid,goal);return x&&y&&[...x,...y]})();
+if(!p||p.length<lo||p.length>hi||p.filter((d,i)=>i&&d!==p[i-1]).length<2)continue;
+return{f:route,C,W,st,goal,mid,rocks,path:p,max:p.length+(l?0:2),step,id:'r'+Math.random(),rev:'les chemins à programmer'}}}});
+
+async function suite(t,k,id){const pic=x=>t.pics?t.pics[x]:`<b>${x}</b>`;
+say(t.pics?'Quelle image se cache sous le point d’interrogation ?':'Quel nombre vient ensuite ?');if(!t.pics)setEq('<b class="q">?</b>');hintFn=()=>say(t.h);$('foot').innerHTML='';
+$('stage').innerHTML=`<div id="row">${t.s.map((x,i)=>`<div class="${i===t.hole?'hole':''}">${i===t.hole?'<b>?</b>':pic(x)}</div>`).join('')}</div>`;
+const lay=()=>{const[s,c]=bestCell(t.s.length,$('stage').clientWidth-24,$('stage').clientHeight-16);$('row').style.cssText=`--s:${s}px;grid-template-columns:repeat(${c},${s}px)`};
+let ok;if(t.pics){layout(lay);let tries=0;const o=mix([...new Set(t.s)].concat(t.pics.length>new Set(t.s).size&&LV()?[3]:[]));$('foot').innerHTML=`<div id="pals">${o.map(x=>`<button data-x="${x}" aria-label="Image ${x+1}">${pic(x)}</button>`).join('')}</div>`;
+await new Promise(res=>$('foot').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(+b.dataset.x===t.v)return res();tries++;S.no();b.disabled=true;b.classList.add('no');help1()});$('foot').onclick=null;$('foot').innerHTML='';ok=!tries}
+else{const p=answer(t.v,id,(x,n)=>{replay(document.querySelector('.hole'),'nope');if(n<3)help1()});layout(lay);ok=await p}
+if(id!==run)return;const h=document.querySelector('.hole');h.innerHTML=pic(t.v);h.className='found';[...$('row').children].forEach((e,i)=>setTimeout(()=>{replay(e,'hop');S.pop(i)},i*90));await wait(t.s.length*90);if(id!==run)return;await geoWin(id,any(['Bravo !','Bien vu !','Quelle logique !']));return ok}
+
+async function enigme(t,k,id){const row=a=>a.map(x=>F[x]?food(x):`<b>${x}</b>`).join('');
+say('Chaque aliment cache un nombre, toujours le même. Trouve le résultat de la dernière ligne.');hintFn=()=>say(t.h);$('foot').innerHTML='';
+$('stage').innerHTML=`<div id="lines">${t.L.map(([a,v])=>`<div>${row(a)}<b>=</b><b>${v}</b></div>`).join('')}<div class="ask">${row(t.ask)}<b>=</b><b class="res">?</b></div></div>`;
+setEq('<b class="q">?</b>');const p=answer(t.v,id,(x,n)=>{replay($('lines').lastChild,'nope');if(n<3)help1()});
+layout(()=>{const s=Math.min(($('stage').clientWidth-40)/8.2,($('stage').clientHeight-30)/(t.L.length+1)/1.35,62);$('lines').style.setProperty('--s',s+'px')});const ok=await p;if(id!==run)return;
+document.querySelector('.res').textContent=t.v;replay($('lines').lastChild,'hop');await geoWin(id,'Énigme résolue !');return ok}
+
+async function sudo(t,k,id){const{n,bw,bh,ks,sol,grid:g}=t,fixed=g.map(v=>v>=0);let sel=-1,tries=0;
+say(`Chaque ligne, chaque colonne et chaque bloc contient les ${n} animaux, une seule fois. Touche une case vide, puis un animal.`);
+$('stage').innerHTML=`<div id="sudo" style="--n:${n}">${g.map((v,i)=>`<button data-i="${i}" class="${i%n%bw===0&&i%n?'bl ':''}${Math.floor(i/n)%bh===0&&i>=n?'bt':''}" ${fixed[i]?'disabled':`aria-label="Ligne ${Math.floor(i/n)+1}, colonne ${i%n+1}"`}>${v>=0?beast(ks[v]):''}</button>`).join('')}</div>`;
+const B=[...$('sudo').children],mark=()=>B.forEach((b,i)=>{b.classList.toggle('sel',i===sel);b.classList.toggle('dup',g[i]>=0&&!fixed[i]&&!t.can(g,i).includes(g[i]))});
+hintFn=()=>{let i=g.findIndex((v,i)=>v>=0&&!fixed[i]&&v!==sol[i]);if(i>=0){sel=i;mark();return say('Es-tu sûr de cette case ? Vérifie sa ligne, sa colonne et son bloc.')}
+i=g.findIndex((v,i)=>v<0&&t.can(g,i).length===1);if(i<0)i=g.indexOf(-1);if(i<0)return;sel=i;mark();say('Regarde la case jaune. Quels animaux sont déjà dans sa ligne, sa colonne ou son bloc ? Lequel manque ?')};
+await new Promise(res=>{palette(ks,k=>{if(sel<0)return say('Touche d’abord une case vide de la grille.');g[sel]=ks.indexOf(k);B[sel].innerHTML=beast(k);S.pop(g[sel]);mark();if(g.includes(-1))return;if(g.every((v,i)=>v===sol[i]))return res();tries++;S.no();replay($('sudo'),'nope');say('Presque ! Les cases rouges contiennent un animal en double.')});
+layout(()=>{const s=Math.floor(Math.min(($('stage').clientWidth-20)/n,($('stage').clientHeight-20)/n,130));$('sudo').style.setProperty('--s',s+'px')});
+$('sudo').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(sel===i&&g[i]>=0){g[i]=-1;b.innerHTML=''}sel=i;S.pop();mark()}});
+if(id!==run)return;$('foot').onclick=$('sudo').onclick=null;sel=-1;mark();B.forEach((b,i)=>{b.style.animation=`pop .4s ${(i%n+Math.floor(i/n))*60}ms backwards`});await geoWin(id,'Grille complète, bravo !');return!tries}
+
+const HC=['#e8452f','#1f7fb0','#ffc928','#8a4fc4','#d81e5b'];
+async function maison(t,k,id){const{n,ks,sol,cl}=t,at=Array(n).fill(null);let sel=-1,tries=0;
+say('Qui habite où ? Lis les indices, touche une maison, puis son animal.');
+$('stage').innerHTML=`<div id="rue"><ul>${cl.map(c=>`<li>${c[0]}</li>`).join('')}</ul><div>${sol.map((_,i)=>`<button data-i="${i}" aria-label="Maison ${i+1}"><svg viewBox="0 0 100 124" aria-hidden="true"><path d="M12 50H88V120H12z" fill="#fff1d6"/><path d="M66 50H88V120H66z" fill="#e5cfa4"/><path d="M2 54L50 6L98 54z" fill="${HC[i]}"/><path d="M50 6L98 54H70z" fill="#0003"/><circle cx="50" cy="36" r="13" fill="#fffaf0"/><text x="50" y="43" text-anchor="middle" font-size="20" font-weight="800" fill="#2b2140">${i+1}</text><path d="M24 120V82a26 22 0 0 1 52 0V120z" fill="#5b2c1d"/></svg><span></span></button>`).join('')}</div></div>`;
+const H=[...document.querySelectorAll('#rue button')],li=[...document.querySelectorAll('#rue li')],draw=()=>H.forEach((b,i)=>{const s=b.querySelector('span');if(s.dataset.k!==(at[i]||'')){s.dataset.k=at[i]||'';s.innerHTML=at[i]?beast(at[i]):''}b.classList.toggle('sel',i===sel)});
+hintFn=()=>say(n<4?'Cherche l’indice le plus précis et commence par lui.':'Commence par l’indice qui laisse le moins de choix. Essaie, puis vérifie les autres indices un par un.');
+await new Promise(res=>{palette(ks,k=>{if(sel<0)return say('Touche d’abord une maison.');const o=at.indexOf(k);if(o>=0)at[o]=null;at[sel]=k;S.pop(sel);draw();li.forEach(l=>l.className='');if(at.includes(null))return;
+const bad=cl.map((c,i)=>c[1](at)?-1:i).filter(i=>i>=0);if(!bad.length)return res();tries++;S.no();bad.forEach(i=>replay(li[i],'bad'));say(`Regarde ${bad.length>1?'les indices rouges : ils ne sont':'l’indice rouge : il n’est'} pas ${bad.length>1?'respectés':'respecté'}.`);
+if(tries>=3){const i=sol.findIndex((k,i)=>at[i]!==k);say(`Un coup de pouce : ${le(sol[i])} habite la maison ${i+1}.`)}});
+layout(()=>{const u=document.querySelector('#rue ul').offsetHeight,s=Math.min(($('stage').clientWidth-8*(n-1))/n,($('stage').clientHeight-u-22)/1.24,150);$('rue').style.setProperty('--s',s+'px')});
+$('rue').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;S.pop();draw()}}});
+if(id!==run)return;$('foot').onclick=$('rue').onclick=null;sel=-1;draw();H.forEach(b=>replay(b.querySelector('span svg'),'jump'));await geoWin(id,'Enquête résolue !');return!tries}
+
+const AR={ArrowUp:[-90,'Haut'],ArrowDown:[90,'Bas'],ArrowLeft:[180,'Gauche'],ArrowRight:[0,'Droite']},arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${AR[d][0]}deg)"><path d="M3 9H12V3L22 12L12 21V15H3z" fill="currentColor"/></svg>`;
+async function route(t,k,id){const{C,W,st,goal,mid:way,rocks,max,step}=t,f=K[k].food;let prog=[],tries=0,busy=false;
+const task=`Guide ${le(k)} jusqu’${'à'} son repas avec ${max} flèches au plus${way===null?'':', en passant par la clé'}. Puis touche Partir !`;say(task);
+hintFn=()=>say('Suis le chemin avec ton doigt et compte les cases dans chaque direction.');
+$('stage').innerHTML=`<div id="plan" style="--c:${C};--r:${W}">${Array.from({length:C*W},(_,i)=>`<div>${rocks.has(i)?'<svg viewBox="0 0 60 60"><ellipse cx="30" cy="52" rx="26" ry="5" fill="#0003"/><path d="M5 50Q2 24 22 14Q44 6 54 28Q60 44 54 50z" fill="#9a93a8"/><path d="M38 12Q52 16 55 32Q60 44 54 50H40Q50 30 38 12" fill="#716a82"/></svg>':i===goal?food(f):i===way?'<svg id="key" viewBox="0 0 60 60"><circle cx="19" cy="22" r="11" fill="none" stroke="#c96a00" stroke-width="7"/><path d="M27 30L49 52M41 44L48 37M35 38L41 32" stroke="#c96a00" stroke-width="7" stroke-linecap="round"/></svg>':''}</div>`).join('')}<div id="hero">${beast(k)}</div></div>`;
+const put=p=>{$('hero').style.left=p%C*100/C+'%';$('hero').style.top=Math.floor(p/C)*100/W+'%'};
+const show=(on=-1)=>setEq(`<span id="prog">${Array.from({length:max},(_,i)=>`<i class="${i===on?'on':''}">${prog[i]?arrow(prog[i]):''}</i>`).join('')}</span>`);
+$('foot').innerHTML=`<div id="pad" class="nav">${['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].map(d=>`<button data-k="${d}" aria-label="${AR[d][1]}">${arrow(d)}</button>`).join('')}<button data-k="del" aria-label="Effacer la dernière flèche"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg></button><button data-k="OK" class="ok">Partir !</button></div>`;
+show();put(st);layout(()=>{const s=Math.floor(Math.min(($('stage').clientWidth-20)/C,($('stage').clientHeight-20)/W,100));$('plan').style.setProperty('--s',s+'px')});
+await new Promise(res=>{const go=async()=>{busy=true;let p=st,key=way===null,msg='';$('key')?.style.removeProperty('opacity');
+for(let i=0;i<prog.length;i++){show(i);const x=step(p,prog[i]);if(x<0||rocks.has(x)){msg=x<0?'Oups, on sort du pré !':'Aïe, un rocher !';replay($('hero').firstChild,'nope');break}p=x;put(p);S.pop(i);await wait(380);if(id!==run)return;if(p===way){key=true;$('key').style.opacity=0;S.hi()}}
+if(!msg&&p===goal&&key)return res();msg||=p===goal?'Il faut d’abord prendre la clé.':'Le repas n’est pas encore atteint.';tries++;S.no();say(`${msg} Corrige ton chemin : ${max} flèches au plus.`);await wait(900);if(id!==run)return;put(st);$('key')?.style.removeProperty('opacity');show();busy=false;
+if(tries>=3){let p=st;for(const d of t.path){p=step(p,d);$('plan').children[p].classList.add('clue')}}};
+keyFn=k=>{if(id!==run||busy)return;if(k==='OK'){if(prog.length)go();return}if(k==='del')prog.pop();else if(AR[k]&&prog.length<max)prog.push(k);else return;S.pop(prog.length);show()};keyFn.arrows=true;
+$('foot').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)keyFn?.(k)}});
+keyFn=null;if(id!==run)return;$('foot').onclick=null;replay($('hero').firstChild,'jump');S.crunch();await geoWin(id,'Arrivé ! Quel bon pilote !');return!tries}
+
 const NAMES=['Noisette','Pompon','Biscuit','Filou','Plume','Moka','Réglisse','Choupette','Tournesol','Câlin','Zébulon','Myrtille','Pistache','Grelot','Cannelle','Pirouette'];
 async function finale(id,first,missed){const have=new Set(save.folk.map(f=>f.k)),fresh=Object.keys(K).filter(k=>!have.has(k)),k=(fresh.length?mix(fresh):mix(Object.keys(K)))[0];
 $('meter').setAttribute('aria-label',`${N} défis sur ${N}`);$('foot').innerHTML='';$('foot').onclick=null;$('eq').innerHTML='';$('say').textContent='Tous les défis sont réussis ! Une caisse vient d’arriver. Tape dessus pour l’ouvrir.';
@@ -380,7 +496,7 @@ const name=await new Promise(res=>document.querySelector('.names').onclick=e=>{i
 if(id!==run)return;save.folk.push({k,n:name});keep();S.win();confetti(...mid($('fin')));
 $('say').textContent=`Bienvenue ${name} ! ${first} bonne${first>1?'s':''} réponse${first>1?'s':''} du premier coup sur ${N}.`+(missed.length?` À revoir : ${missed.slice(0,3).join(' ; ')}.`:'');
 document.querySelector('.names').innerHTML='';$('foot').innerHTML='<button class="big">Voir mon refuge</button>';$('foot').firstChild.onclick=home}
-addEventListener('resize',()=>{const h=$('herd');if(h)fit(h.children.length);fitRug();fitCook()});
+addEventListener('resize',()=>{const h=$('herd');if(h)fit(h.children.length);fitRug();fitCook();if($('stage').firstChild)refit?.()});
 showSnd();home();
 }
 </script></body></html>

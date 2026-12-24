@@ -3,7 +3,7 @@
 Un jeu de maths animé, en français, pour les enfants de primaire (CE1, CE2, CM1).
 À la fin de chaque partie de 8 défis, un nouvel animal rejoint le refuge.
 
-- **Exercices :** multiplications, divisions, géométrie, ou un mélange des trois
+- **Exercices :** multiplications, divisions, géométrie, logique (suites, énigmes, sudokus d'animaux, enquêtes, chemins à programmer), ou un mélange de tout
 - **Niveaux :** Facile, Moyen, Expert
 
 ## Jouer
