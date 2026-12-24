@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le refuge des animaux</title>
+<meta name="claude:search" content="Jeu de maths animé en français pour enfants de primaire, avec multiplications, divisions et géométrie, en trois niveaux de difficulté. L'enfant nourrit des animaux, partage la nourriture, éclate des ballons, construit des enclos et complète des symétries, puis accueille un nouvel animal dans son refuge. Décor illustré de prairie avec grange, collines et animaux dessinés. Jeu éducatif, calcul mental, CE1, CE2, CM1.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky1:light-dark(#3fb8d8,#14204a);--sky2:light-dark(#ffe3b0,#5a4a86);--sun:light-dark(#ffd23f,#fff3cf);--far:light-dark(#8fd0b4,#34507a);--mid:light-dark(#5cb874,#24605f);--near:light-dark(#3f9f58,#1b4f48);--front:light-dark(#2f8449,#143f3a);--cloud:light-dark(#fff,#7f78b5);--title:light-dark(#12324a,#fff6df);
+--ink:#2b2140;--paper:#fffaf0;--coral:#e8452f;--coral2:#a92a1b;--sunny:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--front);color:var(--ink);font:700 18px/1.3 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #12324a;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+svg{display:block;overflow:visible}
+#land{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+#land g{transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.play #barn{transform:translateX(-1100px)}.play #hillnear{transform:translate(-60px,-120px)}.play #hillmid{transform:translate(-120px,-70px)}
+.cloud{animation:drift 46s ease-in-out infinite alternate}.cloud.b{animation-duration:62s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(110px)}}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 16px 16px;gap:10px}
+#bar{width:100%;max-width:1000px;display:flex;align-items:center;gap:10px;min-height:48px}
+#meter{flex:1;display:flex;gap:clamp(2px,1vw,8px);justify-content:center}
+#meter svg{width:clamp(18px,5vw,34px)}#meter path{fill:#fff;fill-opacity:.55;stroke:var(--ink);stroke-width:3;transition:fill .3s}
+#meter .on path{fill:var(--coral);fill-opacity:1}#meter .on{animation:pop .5s}
+.ico{width:48px;height:48px;border-radius:16px;background:var(--paper);display:grid;place-items:center;box-shadow:0 4px 0 #0003;flex:none}
+.ico svg{width:26px}
+h1{margin:0;font-weight:800;font-size:clamp(36px,7vw,64px);line-height:1;text-align:center;color:var(--title);text-wrap:balance}
+.big{background:var(--coral);color:#fff;font-weight:800;font-size:clamp(22px,4vw,30px);padding:12px 34px;border-radius:24px;box-shadow:0 7px 0 var(--coral2);transition:transform .1s,box-shadow .1s}
+.big:active,.ans:active{transform:translateY(5px);box-shadow:0 2px 0 var(--coral2)}
+#home{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;min-height:0;gap:12px}
+#folk{flex:1;min-height:0;width:100%;max-width:900px;display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;justify-content:center;gap:4px 10px}
+#folk button{width:clamp(74px,13vw,124px);text-align:center;font-size:16px}
+#folk span{background:var(--paper);border-radius:10px;padding:1px 9px;display:inline-block;margin-top:2px}
+.seg{display:flex;gap:4px;background:var(--paper);border-radius:20px;padding:5px}
+.seg button{min-height:46px;padding:4px clamp(9px,2.5vw,20px);border-radius:16px;font-size:17px;line-height:1.1}
+.seg [aria-pressed=true]{background:var(--sunny)}
+#sign{background:var(--paper);border-radius:24px;padding:10px 24px 12px;text-align:center;box-shadow:0 6px 0 #0002;max-width:760px;width:100%;min-height:96px;display:grid;place-content:center}
+#say{font-size:clamp(18px,3vw,24px);line-height:1.2;text-wrap:balance}
+#eq{font-weight:800;font-size:clamp(34px,7vw,54px);line-height:1.05}#eq:empty{display:none}
+#eq b{color:var(--coral);display:inline-block}
+#stage{flex:1;min-height:0;width:100%;max-width:1100px;position:relative;display:flex;align-items:center;justify-content:center}
+#herd{display:grid;justify-content:center;align-content:center;gap:var(--g)}
+.pen{width:var(--w);position:relative;display:flex;flex-direction:column;align-items:center}
+.pen>svg{width:74%;pointer-events:none}
+.tray{width:100%;height:calc(var(--w)*.43);margin-top:calc(var(--w)*-.06);background:#c98645;border:solid #8a5325;border-width:0 0 calc(var(--w)*.05);border-radius:12% 12% 30% 30%/20% 20% 60% 60%;display:grid;place-content:center;grid-template-columns:repeat(var(--c),auto);position:relative}
+.tray svg{width:calc(var(--w)*.17);height:calc(var(--w)*.17)}
+.todo .tray{animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 0 var(--sunny)}to{box-shadow:0 0 0 6px var(--sunny)}}
+.tally{position:absolute;top:-4%;right:0;background:var(--sunny);border:3px solid var(--ink);border-radius:14px;padding:0 8px;font-weight:800;font-size:clamp(18px,calc(var(--w)*.2),30px);line-height:1.25;animation:pop .35s;z-index:2}
+#foot{min-height:92px;width:100%;max-width:760px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px)}
+.ans{flex:1;max-width:150px;height:78px;border-radius:24px;background:var(--sunny);box-shadow:0 7px 0 #c08a00;font-weight:800;font-size:clamp(30px,6vw,42px);animation:pop .4s backwards}
+.ans:active{box-shadow:0 2px 0 #c08a00}.ans.no{opacity:.35;pointer-events:none;box-shadow:none}
+#hint{font-size:30px;font-weight:800;background:var(--sunny)}
+#pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 8px;width:100%;max-width:560px}
+#pad button{height:54px;border-radius:16px;background:var(--sunny);box-shadow:0 5px 0 #c08a00;font-size:28px;font-weight:800;display:grid;place-items:center}
+#pad button:active{transform:translateY(4px);box-shadow:0 1px 0 #c08a00}#pad svg{width:30px;pointer-events:none}#pad [data-k=del]{background:var(--paper);box-shadow:0 5px 0 #0003}#pad .ok{background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--coral2)}
+.soft{background:var(--paper);border-radius:18px;min-height:54px;padding:6px 18px;box-shadow:0 5px 0 #0003}
+.pal{width:76px;flex:none}
+.tray strong{font-size:calc(var(--w)*.24);color:#fffaf0;line-height:1}
+#grid{width:100%;height:100%;touch-action:none;cursor:pointer}
+#rug{display:grid;background:#8a5325;padding:8px;border-radius:14px;box-shadow:0 7px 0 #0003;position:relative}
+#rug button{border:2px solid #d9b98a;background:#fff1d6;border-radius:0}#rug button:disabled{cursor:default;background:#f3dfba}
+#rug button[data-v="1"]{background:#1f7fb0}#rug button[data-v="2"]{background:#ff8a24}
+#rug::after{content:"";position:absolute;background:var(--coral);border-radius:4px;pointer-events:none}
+#rug.ver::after{left:calc(50% - 4px);width:8px;top:-8px;bottom:-8px}#rug.hor::after{top:calc(50% - 4px);height:8px;left:-8px;right:-8px}
+#rug .clue,#cook .clue{box-shadow:inset 0 0 0 5px var(--coral)}
+.bad{animation:shake .5s 2}
+#cook{display:grid;gap:10px;justify-content:center}#cook button{background:#fffaf0cc;border-radius:22px;border:5px solid #0000;height:calc(var(--s) + 26px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(13px,calc(var(--s)*.12),17px);line-height:1.05}
+#cook svg{width:calc(var(--s) - 26px);flex:none}#cook span{min-height:1.05em;font-weight:600;letter-spacing:-.4px}#cook [aria-pressed=true]{border-color:var(--coral);background:#fff}
+#crate{width:104px}
+.bal{position:absolute;bottom:0;width:clamp(74px,14vw,118px);margin-left:calc(clamp(74px,14vw,118px)/-2);animation:rise var(--d) linear infinite;animation-delay:var(--s)}
+.bal svg{width:100%}.bal span{position:absolute;left:0;right:0;top:20%;font-weight:800;font-size:clamp(28px,5vw,42px);color:#fff;text-shadow:0 2px 0 #0006,0 0 3px #0008}
+@keyframes rise{from{transform:translateY(110%)}25%{rotate:4deg}75%{rotate:-4deg}to{transform:translateY(calc(var(--h)*-1))}}
+.cheer{position:absolute;bottom:0;left:50%;width:clamp(90px,16vw,140px);translate:-50% 0;pointer-events:none}
+.box{width:min(56vw,250px);max-height:100%}.box.r{animation:shake .45s}
+#fin{flex-direction:column;gap:14px;display:flex;align-items:center;justify-content:center}
+#fin .star{width:min(50vw,34vh,240px)}
+.names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.names button{background:var(--sunny);box-shadow:0 5px 0 #c08a00;border-radius:18px;padding:9px 22px;font-size:22px;min-height:50px}
+.fly{position:fixed;left:0;top:0;width:32px;height:32px;pointer-events:none;z-index:9}
+.breath{animation:breath 2.4s ease-in-out infinite;transform-origin:60px 128px}
+@keyframes breath{50%{transform:scale(1.025,.975)}}
+.eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ear{animation:ear 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ear{0%,80%,100%{rotate:0deg}85%{rotate:7deg}92%{rotate:-5deg}}
+.tail{animation:tail 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes tail{from{rotate:-4deg}to{rotate:7deg}}
+.jump{animation:jump .5s ease-out 3}.hop{animation:jump .45s ease-out}.nope{animation:shake .5s}
+@keyframes jump{0%,100%{transform:none}20%{transform:scale(1.1,.86)}55%{transform:translateY(-24%) scale(.95,1.07)}}
+@keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.18)}}
+[hidden]{display:none!important}
+@media(max-width:420px){.seg button{font-size:15px;padding-inline:8px}}
+@media(max-height:560px){#sign{min-height:60px;padding:4px 20px}#foot{min-height:66px}#pad button{height:42px}.pal{width:50px}.ans{height:58px}#eq{font-size:32px}#app{gap:6px;padding-block:6px 10px}#crate{width:70px}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bal{bottom:var(--b)}}
+</style></head><body>
+<svg id="land" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset=".75" stop-color="var(--sky2)"/></linearGradient></defs>
+<rect x="-1200" y="-1600" width="3600" height="1700" fill="var(--sky1)"/><rect x="-1200" width="3600" height="800" fill="url(#sk)"/>
+<circle cx="850" cy="325" r="105" fill="var(--sun)" opacity=".25"/><circle cx="850" cy="325" r="68" fill="var(--sun)"/>
+<g class="cloud" fill="var(--cloud)" opacity=".9"><path d="M330 215a36 36 0 0 1 10-70 58 58 0 0 1 108-14 44 44 0 0 1 62 40 24 24 0 0 1 0 44z"/></g>
+<g class="cloud b" fill="var(--cloud)" opacity=".75"><path d="M900 330a26 26 0 0 1 6-50 42 42 0 0 1 80-8 32 32 0 0 1 42 30 16 16 0 0 1 0 28zM40 330a26 26 0 0 1 6-50 42 42 0 0 1 80-8 32 32 0 0 1 42 30 16 16 0 0 1 0 28z"/></g>
+<path d="M-300 520Q-80 350 170 455T610 420T1010 430T1500 400V900H-300z" fill="var(--far)"/>
+<g id="hillmid"><path d="M-300 600Q0 430 330 530T850 500T1500 520V1100H-300z" fill="var(--mid)"/><g id="trees"></g></g>
+<g id="barn"><ellipse cx="620" cy="618" rx="190" ry="16" fill="#0003"/><path d="M480 455L600 372L720 455V616H480z" fill="#d6452f"/><path d="M640 400L720 455V616H640z" fill="#b23422"/><path d="M462 464L600 366L738 464L726 480L600 392L474 480z" fill="#fff1d6"/><path d="M552 616V516H648V616z" fill="#fff1d6"/><path d="M560 616V524H640V616z" fill="#7a2a1c"/><path d="M560 524L640 616M640 524L560 616" stroke="#fff1d6" stroke-width="7"/><circle cx="600" cy="450" r="25" fill="#fff1d6"/><path d="M600 465c-22-14-15-27-6-27q5 0 6 6q1-6 6-6c9 0 16 13-6 27" fill="#e8452f"/><path id="fence" stroke="#fff1d6" stroke-width="9" stroke-linecap="round" d="M740 570H1010M740 598H1010M765 550V622M825 550V622M885 550V622M945 550V622M1005 550V622M195 570H460M195 598H460M205 550V622M265 550V622M325 550V622M385 550V622M445 550V622"/></g>
+<g id="hillnear"><path d="M-300 660Q100 560 520 615T1500 600V1200H-300z" fill="var(--near)"/><g id="flowers"></g></g>
+<path d="M-300 770Q200 725 640 762T1500 745V1000H-300z" fill="var(--front)"/>
+</svg>
+<div id="app">
+<div id="bar"><button class="ico" id="back" aria-label="Retour au refuge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8M6 10v10h12V10"/></svg></button><div id="meter" role="img"></div><button class="ico" id="hint" aria-label="Aide" hidden>?</button><button class="ico" id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#2b2140"/><path id="waves" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path id="mute" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button></div>
+<main id="home"><h1>Le refuge des animaux</h1><div id="folk"></div>
+<div class="seg" id="mode" role="group" aria-label="Exercices"><button data-v="mix">Mélange</button><button data-v="mul">Multiplier</button><button data-v="div">Diviser</button><button data-v="geo">Géométrie</button></div>
+<div class="seg" id="lvl" role="group" aria-label="Difficulté"><button data-v="0">Facile</button><button data-v="1">Moyen</button><button data-v="2">Expert</button></div>
+<button class="big" id="go">Jouer</button></main>
+<section id="game" hidden style="display:contents"><div id="sign" aria-live="polite"><div id="say"></div><div id="eq"></div></div><div id="stage"></div><div id="foot"></div></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Dessins ---------- */
+const eye=(x,y=54)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="6.5" fill="#2b2140"/><circle cx="${x+1.6}" cy="${y-2.6}" r="2" fill="#fff"/>`;
+const face=(l=46,r=74)=>`<g class="eyes">${eye(l)}${eye(r)}</g>`;
+const cheeks=`<circle cx="36" cy="66" r="6" fill="#ff7d7d" opacity=".55"/><circle cx="84" cy="66" r="6" fill="#ff7d7d" opacity=".55"/>`;
+const smile=(y=68)=>`<path d="M52 ${y}q4 6 8 0q4 6 8 0" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round"/>`;
+const nose=(c,y=62)=>`<path d="M54 ${y}q6-3 12 0q-2 6-6 6t-6-6" fill="${c}"/>`;
+const base=(c,s,b)=>`<ellipse cx="60" cy="127" rx="38" ry="5" fill="#0003"/><ellipse cx="60" cy="100" rx="32" ry="27" fill="${c}"/><path d="M84 82A32 27 0 0 1 60 127A40 40 0 0 0 84 82" fill="${s}"/><ellipse cx="57" cy="104" rx="19" ry="19" fill="${b}"/><ellipse cx="42" cy="124" rx="12" ry="6.5" fill="${c}"/><ellipse cx="78" cy="124" rx="12" ry="6.5" fill="${s}"/>`;
+const head=(c,s)=>`<ellipse cx="60" cy="54" rx="37" ry="32" fill="${c}"/><path d="M88 33A37 32 0 0 1 60 86A46 44 0 0 0 88 33" fill="${s}"/>`;
+const K={
+lapin:{pl:'lapins',food:'carottes',d:()=>`<g class="ear"><ellipse cx="42" cy="12" rx="10" ry="27" fill="#f3e6d8" transform="rotate(-10 42 12)"/><ellipse cx="42" cy="14" rx="5" ry="19" fill="#ffa9a9" transform="rotate(-10 42 14)"/></g><g class="ear"><ellipse cx="78" cy="12" rx="10" ry="27" fill="#dcc6b2" transform="rotate(10 78 12)"/><ellipse cx="78" cy="14" rx="5" ry="19" fill="#ff9696" transform="rotate(10 78 14)"/></g>`+base('#f3e6d8','#dcc6b2','#fff')+head('#f3e6d8','#dcc6b2')+cheeks+face()+nose('#ef6a7a')+`<path d="M56 71h8v7h-8z" fill="#fff" stroke="#2b2140" stroke-width="1.2"/>`+smile()},
+panda:{pl:'pandas',food:'bambous',d:()=>`<circle class="ear" cx="31" cy="27" r="13" fill="#2f2b45"/><circle class="ear" cx="89" cy="27" r="13" fill="#231f36"/>`+base('#2f2b45','#231f36','#fff')+head('#fff','#dcdcec')+`<ellipse cx="45" cy="54" rx="11" ry="13" fill="#2f2b45" transform="rotate(25 45 54)"/><ellipse cx="75" cy="54" rx="11" ry="13" fill="#2f2b45" transform="rotate(-25 75 54)"/>`+cheeks+`<g class="eyes"><circle cx="46" cy="53" r="5.5" fill="#fff"/><circle cx="47" cy="54" r="3.6" fill="#2b2140"/><circle cx="74" cy="53" r="5.5" fill="#fff"/><circle cx="73" cy="54" r="3.6" fill="#2b2140"/></g>`+nose('#2f2b45')+smile(69)},
+renard:{pl:'renards',food:'framboises',d:()=>`<g class="tail"><path d="M80 118Q118 122 114 84Q112 70 104 66Q104 92 78 102z" fill="#ec7a2c"/><path d="M114 84Q112 70 104 66Q104 76 100 84Q108 90 114 84" fill="#fff"/></g><path class="ear" d="M27 44Q22 14 30 6Q46 12 54 28z" fill="#ec7a2c"/><path class="ear" d="M93 44Q98 14 90 6Q74 12 66 28z" fill="#cc5f18"/><path d="M31 30Q29 18 32 14Q41 19 45 27zM89 30Q91 18 88 14Q79 19 75 27z" fill="#4b2a35"/>`+base('#ec7a2c','#cc5f18','#fff')+head('#ec7a2c','#cc5f18')+`<path d="M24 60Q40 54 60 66Q80 54 96 60Q90 86 60 86T24 60" fill="#fff"/>`+cheeks+face()+nose('#2f2b45',63)+smile(71)},
+'écureuil':{pl:'écureuils',food:'noisettes',d:()=>`<g class="tail"><path d="M78 122Q122 118 116 72Q112 34 88 40Q104 56 92 78Q84 92 76 104z" fill="#a94e25"/><path d="M92 112Q112 98 107 70Q104 52 96 48Q108 70 94 92z" fill="#cf7440"/></g><path class="ear" d="M32 34Q28 10 36 2Q46 12 50 26z" fill="#c4622f"/><path class="ear" d="M88 34Q92 10 84 2Q74 12 70 26z" fill="#a94e25"/>`+base('#c4622f','#a94e25','#ffe9cf')+head('#c4622f','#a94e25')+`<ellipse cx="60" cy="70" rx="21" ry="14" fill="#ffe9cf"/>`+cheeks+face()+nose('#4b2a35')+`<path d="M55 71h10v8h-10zM60 71v8" fill="#fff" stroke="#2b2140" stroke-width="1.2"/>`+smile()},
+pingouin:{pl:'pingouins',food:'poissons',d:()=>`<ellipse cx="60" cy="127" rx="38" ry="5" fill="#0003"/><ellipse cx="44" cy="124" rx="13" ry="6" fill="#ff9d2e"/><ellipse cx="76" cy="124" rx="13" ry="6" fill="#e9831a"/><path class="ear" d="M28 74Q8 92 14 106Q24 106 34 92z" fill="#2c4470"/><path class="ear" d="M92 74Q112 92 106 106Q96 106 86 92z" fill="#1f3258"/><path d="M60 14Q98 14 96 74Q98 124 60 124T24 74Q22 14 60 14" fill="#2c4470"/><path d="M84 26Q98 44 96 74Q98 124 60 124Q92 104 84 26" fill="#1f3258"/><path d="M60 46Q50 30 38 40Q26 56 38 74Q30 118 60 118T82 74Q94 56 82 40Q70 30 60 46" fill="#fff"/>`+cheeks+face()+`<path d="M51 62Q60 56 69 62Q64 73 60 73T51 62" fill="#ff9d2e"/><path d="M53 64Q60 67 67 64" stroke="#c76708" stroke-width="2" fill="none"/>`},
+'hérisson':{pl:'hérissons',food:'pommes',d:()=>{let p='';for(let i=0;i<36;i++){const a=Math.PI*(i/18),r=i%2?47:60;p+=(i?'L':'M')+(60+Math.cos(a)*r*.95).toFixed(1)+' '+(68+Math.sin(a)*r*.93).toFixed(1)}return `<path class="breath" d="${p}z" fill="#6b4a3a"/><path d="M90 30A50 50 0 0 1 84 112A64 64 0 0 0 90 30" fill="#50352a"/>`+base('#f2cfa0','#dcb07c','#fff0d8')+`<circle class="ear" cx="33" cy="32" r="9" fill="#dcb07c"/><circle class="ear" cx="87" cy="32" r="9" fill="#c79a68"/>`+head('#f2cfa0','#dcb07c')+`<path d="M26 44L36 30L44 36L52 22L60 32L68 22L76 36L84 30L94 44Q60 4 26 44" fill="#6b4a3a"/>`+cheeks+face()+nose('#2f2b45')+smile()}}
+};
+const F={
+carottes:`<path d="M12 6Q18 10 20 14Q22 8 29 5Q27 12 24 15Q31 13 35 16Q29 20 23 19z" fill="#3f9f58"/><path d="M13 14Q22 12 27 20Q28 27 5 37Q3 34 13 14" fill="#ff8a24"/><path d="M27 20Q28 27 5 37Q20 26 27 20" fill="#dd6a10"/><path d="M15 21l5 2M12 28l4 2" stroke="#c4590a" stroke-width="2" stroke-linecap="round"/>`,
+bambous:`<path d="M15 3h10v34H15z" fill="#7cc248"/><path d="M21 3h4v34h-4z" fill="#569a2c"/><path d="M13 13h14M13 25h14" stroke="#3b741b" stroke-width="3" stroke-linecap="round"/><path d="M26 13Q34 3 39 8Q36 16 26 13M14 25Q5 16 1 22Q4 30 14 25" fill="#3f9f58"/>`,
+framboises:`<path d="M20 37Q5 26 7 15Q20 6 33 15Q35 26 20 37" fill="#d81e5b"/><g fill="#ff6b98"><circle cx="13" cy="17" r="3.4"/><circle cx="21" cy="16" r="3.4"/><circle cx="17" cy="24" r="3.4"/><circle cx="25" cy="23" r="3.4"/><circle cx="21" cy="30" r="3"/></g><path d="M20 12L9 11L16 7L20 2L24 7L31 11z" fill="#3f9f58"/>`,
+noisettes:`<path d="M20 38Q6 30 7 17H33Q34 30 20 38" fill="#d08c4a"/><path d="M27 17H33Q34 30 20 38Q29 28 27 17" fill="#a9672c"/><path d="M4 19Q5 6 20 6T36 19Q28 15 24 20Q20 15 16 20Q11 15 4 19" fill="#7a4a22"/><path d="M20 7V2" stroke="#7a4a22" stroke-width="4" stroke-linecap="round"/>`,
+poissons:`<path d="M26 20L38 10V30z" fill="#1f7fb0"/><ellipse cx="17" cy="20" rx="15" ry="10" fill="#45b6e6"/><path d="M3 23Q17 38 31 23Q17 29 3 23" fill="#fff" opacity=".7"/><circle cx="9" cy="17" r="2.4" fill="#2b2140"/><path d="M16 14Q20 20 16 26" stroke="#1f7fb0" stroke-width="2.2" fill="none"/>`,
+pommes:`<path d="M20 12Q8 5 4 17Q3 32 14 37Q20 34 26 37Q37 32 36 17Q32 5 20 12" fill="#e8352f"/><path d="M36 17Q32 5 28 9Q34 26 26 37Q37 32 36 17" fill="#b81f22"/><path d="M20 13Q19 6 23 2" stroke="#6b4a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M23 8Q28 0 35 4Q31 11 23 8" fill="#3f9f58"/><ellipse cx="11" cy="17" rx="3" ry="5" fill="#fff" opacity=".6"/>`};
+const beast=k=>`<svg viewBox="0 -18 120 150" aria-hidden="true"><g class="breath" style="animation-delay:-${R(24)/10}s">${K[k].d()}</g></svg>`;
+const food=f=>`<svg viewBox="0 0 40 40" aria-hidden="true">${F[f]}</svg>`;
+const heart='<svg viewBox="0 0 34 32"><path d="M17 29C-6 14 4 2 10 3q6 0 7 7q1-7 7-7c6-1 16 11-7 26z"/></svg>';
+const crate=f=>`<svg id="crate" viewBox="0 0 110 80" aria-hidden="true"><g>${[8,30,52,74].map((x,i)=>`<g transform="translate(${x} ${i%2?4:9})">${F[f]}</g>`).join('')}</g><path d="M2 36H108L100 78H10z" fill="#c98645"/><path d="M80 36H108L100 78H78z" fill="#a5672f"/><path d="M4 50H106M7 64H103" stroke="#8a5325" stroke-width="3"/></svg>`;
+const gift=`<svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="172" rx="92" ry="8" fill="#0003"/><path d="M18 60H182V170H18z" fill="#d79a55"/><path d="M140 60H182V170H140z" fill="#b5783a"/><path d="M18 96H182M18 134H182" stroke="#8a5325" stroke-width="4"/><g id="lid"><path d="M8 38H192V66H8z" fill="#c98645"/><path d="M8 58H192V66H8z" fill="#8a5325"/></g><g class="eyes"><ellipse cx="82" cy="115" rx="15" ry="13" fill="#2b2140"/><ellipse cx="120" cy="115" rx="15" ry="13" fill="#2b2140"/><circle cx="85" cy="114" r="5" fill="#fff"/><circle cx="117" cy="114" r="5" fill="#fff"/></g></svg>`;
+const BC=['#e8452f','#1f7fb0','#8a4fc4','#d81e5b','#c96a00'];
+const balloon=c=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M50 108Q42 128 52 148" stroke="#fff" stroke-width="3" fill="none"/><path d="M50 2C82 2 96 28 94 52C92 80 66 104 50 104S8 80 6 52C4 28 18 2 50 2" fill="${c}"/><path d="M78 14C92 28 96 44 94 52C92 80 66 104 50 104C80 84 88 50 78 14" fill="#0003"/><path d="M42 112L50 101L58 112z" fill="${c}"/><ellipse cx="28" cy="28" rx="8" ry="13" fill="#fff" opacity=".6" transform="rotate(30 28 28)"/></svg>`;
+$('trees').innerHTML=[[90,500,1],[170,520,.7],[395,510,.8],[815,488,.9],[900,484,1.2],[1090,490,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0h12v44h-12z" fill="#7a4a22"/><circle cy="-22" r="38" fill="var(--near)"/><path d="M26-50A38 38 0 0 1-6 15A52 52 0 0 0 26-50" fill="var(--front)"/></g>`).join('');
+$('flowers').innerHTML=Array.from({length:34},(_,i)=>{const x=(i*173)%1240-20,y=655+(i*67)%130;return `<g transform="translate(${x} ${y})"><circle r="7" fill="${['#fff','#ffd23f','#ff9fb0'][i%3]}"/><circle r="3" fill="#e8452f"/></g>`}).join('');
+
+/* ---------- Sons (synthétisés) ---------- */
+let ac,sound=true;
+const tone=(f,t=0,d=.15,type='triangle',v=.16,to)=>{if(!sound)return;try{ac??=new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}};
+const S={pop:(i=0)=>tone(420+i*50,0,.12,'sine',.2,820+i*50),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28)),no:()=>tone(300,0,.35,'sine',.18,170),crunch:()=>[0,.12,.24,.36].forEach(t=>tone(170+R(70),t,.06,'square',.05)),knock:()=>tone(150,0,.12,'square',.09,80),party:()=>[523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.13,.3)),hi:()=>{tone(700,0,.1,'sine',.18,1100);tone(900,.12,.14,'sine',.18,1400)}};
+
+/* ---------- Sauvegarde sur l'appareil ---------- */
+let save={folk:[{k:'lapin',n:'Caramel'}],m:'mix',lv:1,sound:true};
+try{const s=JSON.parse(localStorage.refuge);if(Array.isArray(s.folk))save={...save,...s,folk:s.folk.filter(f=>K[f.k])};if(!['mix','mul','div','geo'].includes(save.m))save.m='mix';if(![0,1,2].includes(save.lv))save.lv=1}catch{}
+const keep=()=>{try{localStorage.refuge=JSON.stringify(save)}catch{}};
+sound=save.sound;
+
+/* ---------- Effets ---------- */
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const replay=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
+function confetti(x,y,n=34){if(calm)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='fly';e.style.cssText+=`width:${8+R(8)}px;height:${8+R(8)}px;border-radius:${i%2?'50%':'3px'};background:${['#e8452f','#ffc928','#45b6e6','#fff','#ff9fb0','#8a4fc4'][i%6]}`;document.body.append(e);const a=Math.random()*6.3,d=80+R(200);e.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-90}px) rotate(300deg)`,offset:.45,easing:'ease-in'},{transform:`translate(${x+Math.cos(a)*d*1.2}px,${y+Math.sin(a)*d+260}px) rotate(700deg)`,opacity:0}],{duration:1100+R(600),easing:'ease-out'}).onfinish=()=>e.remove()}}
+async function fly(html,from,to,delay,size){if(calm)return;const e=document.createElement('div');e.className='fly';e.innerHTML=html;e.style.width=e.style.height=size+'px';const h=size/2,[x,y]=from,[u,v]=to;document.body.append(e);await e.animate([{transform:`translate(${x-h}px,${y-h}px)`},{transform:`translate(${(x+u)/2-h}px,${Math.min(y,v)-60-h}px) rotate(180deg)`},{transform:`translate(${u-h}px,${v-h}px) rotate(360deg)`}],{duration:430,delay,fill:'both',easing:'ease-in-out'}).finished;e.remove()}
+
+/* ---------- Accueil ---------- */
+let run=0;
+function home(){run++;document.body.className='';$('home').hidden=false;$('game').hidden=true;$('back').hidden=$('hint').hidden=true;keyFn=hintFn=null;$('meter').innerHTML='';
+$('folk').replaceChildren(...save.folk.slice(-10).map(f=>{const b=document.createElement('button');b.innerHTML=beast(f.k)+'<span></span>';b.lastChild.textContent=f.n;b.onclick=()=>{replay(b.firstChild,'hop');S.hi()};return b}));
+seg()}
+function seg(){for(const [i,k] of [['mode','m'],['lvl','lv']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===String(save[k]))}
+$('mode').onclick=$('lvl').onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(e.currentTarget.id==='lvl')save.lv=+v;else save.m=v;keep();S.pop();seg()};
+const showSnd=()=>{$('snd').setAttribute('aria-pressed',sound);$('waves').toggleAttribute('hidden',!sound);$('mute').toggleAttribute('hidden',sound)};
+$('snd').onclick=()=>{sound=save.sound=!sound;keep();showSnd();S.pop()};
+$('back').onclick=home;$('go').onclick=()=>{S.win();level()};
+
+/* ---------- Partie ---------- */
+const N=8,LV=()=>save.lv;
+const PLAN={mix:['mul','div','build','bal','sym','div','shape','mul'],mul:['mul','mul','bal','mul','mul','bal','mul','bal'],div:['div','div','bal','div','div','bal','div','bal'],geo:['shape','build','sym','shape','build','sym','build','sym']};
+const between=(a,b)=>a+R(b-a+1),any=a=>a[R(a.length)],FEM=/^(carottes|framboises|noisettes|pommes)$/;
+const des=k=>/^[éh]/.test(k)?`d’${k}`:`de ${k}`;
+function pair(){const l=LV(),t=any([[2,3,4,5],[3,4,6,7,8,9],[6,7,8,9]][l]),k=between(l?3:2,9);return R(2)?[t,k]:[k,t]}
+const byStep=(a,b)=>`Compte de ${b} en ${b} : ${Array.from({length:a-1},(_,i)=>b*(i+1)).join(', ')}, … ?`;
+/* Chaque exercice : f = fonction qui le joue, id = pour éviter les doublons, rev = rappel affiché à la fin */
+const GEN={
+mul(){const l=LV(),[a,b]=pair();if(!l)return{f:meal,a,b,id:'m'+[a,b].sort(),rev:`${a} × ${b} = ${a*b}`};
+if(l===2){if(R(2)){const a=between(3,6),b=between(12,19);return{f:story,a,b,c:0,id:'m'+a+b,rev:`${a} × ${b} = ${a*b}`}}const c=between(5,Math.min(25,a*b-5));return{f:story,a,b,c,id:'m'+[a,b].sort(),rev:`${a} × ${b} = ${a*b}`}}
+return{f:story,a,b,c:0,id:'m'+[a,b].sort(),rev:`${a} × ${b} = ${a*b}`}},
+div(){const l=LV(),[a,b]=pair();if(l===2&&R(3)){const r=between(1,a-1);return{f:share,a,b,r,id:'d'+a+b,rev:`${a*b+r} ÷ ${a} = ${b}, reste ${r}`}}
+return R(5)<3?{f:share,a,b,r:0,id:'d'+a+b,rev:`${a*b} ÷ ${a} = ${b}`}:{f:group,a,b,id:'g'+a+b,rev:`${a*b} ÷ ${b} = ${a}`}},
+bal(){const l=LV(),[a,b]=pair(),k=save.m==='div'?1+R(2):l?R(3):save.m==='mix'?R(2):0;
+return[{q:`${a} × ${b} = ?`,v:a*b,h:byStep(a,b),rev:`${a} × ${b} = ${a*b}`},{q:`${a*b} ÷ ${a} = ?`,v:b,h:`Cherche : ${a} fois combien font ${a*b} ?`,rev:`${a*b} ÷ ${a} = ${b}`},{q:`${a} × ? = ${a*b}`,v:b,h:`Compte de ${a} en ${a} jusqu’à ${a*b}. Combien de bonds as-tu faits ?`,rev:`${a} × ${b} = ${a*b}`}].map(o=>({...o,f:balloons,id:'b'+o.q}))[k]},
+build(){const l=LV(),s=between(2,5),L=between(4,8),w=between(2,Math.min(5,L-1)),P=2*(L+w),rect=(L,w)=>[[1,0],[1+L,0],[1+L,w],[1,w]];
+const T={
+carre:{t:`Construis un enclos carré de ${s} carreaux de côté.`,ok:p=>p.rect&&p.s.every(x=>x===s),h:'Un carré a 4 côtés de même longueur et 4 angles droits.',sol:rect(s,s)},
+rect:{t:`Construis un enclos rectangulaire de ${L} carreaux sur ${w}.`,ok:p=>p.rect&&Math.max(...p.s)===L&&Math.min(...p.s)===w,h:'Un rectangle a 4 angles droits, et ses côtés opposés sont égaux.',sol:rect(L,w)},
+perim:{t:`Construis un enclos rectangulaire avec ${P} carreaux de clôture tout autour.`,ok:p=>p.rect&&p.per===P,h:`Le périmètre, c’est le tour complet. Une longueur et une largeur font ensemble la moitié de ${P}.`,sol:rect(L,w)},
+trir:{t:`Construis un triangle rectangle. Les deux côtés de l’angle droit mesurent ${L} et ${w} carreaux.`,ok:p=>p.n===3&&p.right===1&&p.s.includes(L)&&p.s.includes(w),h:'Commence par l’angle droit : un côté horizontal, un côté vertical. Puis relie les deux bouts.',sol:[[1,0],[1+L,w],[1,w]]},
+aire:{t:`Construis un rectangle qui contient ${L*w} carreaux, avec un tour de ${P} carreaux.`,ok:p=>p.rect&&p.per===P&&p.area===L*w,h:`Cherche deux nombres : multipliés, ils font ${L*w}. Additionnés, ils font ${P/2}.`,sol:rect(L,w)},
+los:{t:'Construis un losange qui n’est pas un carré.',ok:p=>p.n===4&&p.eq&&!p.right,h:'Un losange a 4 côtés égaux. Ses diagonales se croisent en leur milieu, à angle droit.',sol:[[5,1],[8,3],[5,5],[2,3]]},
+pen:{t:'Construis un carré penché : aucun côté ne suit les lignes du quadrillage.',ok:p=>p.n===4&&p.eq&&p.right===4&&p.tilt,h:'Avance de 3 et descends de 1. Puis tourne : descends de 3 et recule de 1. Et ainsi de suite.',sol:[[3,1],[6,2],[5,5],[2,4]]}};
+const k=any([['carre','rect'],['perim','trir','perim'],['aire','los','pen']][l]);return{f:build,...T[k],id:k+(l===1?P:''),rev:'la construction de figures'}},
+sym(){return{f:sym,id:'s'+Math.random(),rev:'la symétrie'}},
+shape(){const l=LV(),k=any([[0,1,2],[3,4,5],[6,7,8]][l]);return{f:shapes,...ASK[k],id:'f'+k,rev:'les propriétés des figures'}}};
+
+const setEq=h=>{$('eq').innerHTML=h};
+const BRAVO=['Bravo !','Miam, merci !','Super calcul !','Tu es un as !','Quel régal !'],GEO=['Bravo !','Quel œil !','Magnifique !','Tu es un as !'];
+let quest='',hinted='';
+const say=t=>{t=t.replace(/ ([:?!;÷×])/g,'\u00a0$1').replace(/(\d) (?=[a-zéè])/g,'$1\u00a0');quest||=t;$('say').textContent=t};
+/* Le bouton ? montre l'aide, puis de nouveau la question */
+const help1=()=>{hintFn?.();hinted=$('say').textContent};
+const pensHTML=(n,k,c=5)=>`<div id="herd">${Array.from({length:n},(_,i)=>`<button class="pen" aria-label="${k} ${i+1}">${beast(k)}<div class="tray" style="--c:${c}"></div></button>`).join('')}</div>`;
+const allPens=()=>[...document.querySelectorAll('.pen')];
+const cols=b=>b<5?b:Math.ceil(b/2);
+const fill=(p,f,b)=>{const t=p.querySelector('.tray');t.style.setProperty('--c',b>10?1:cols(b));t.innerHTML=b>10?`<strong>${b}</strong>`:food(f).repeat(b)};
+const noTally=()=>document.querySelectorAll('.tally').forEach(e=>e.remove());
+let keyFn=null,hintFn=null;
+$('hint').onclick=()=>{S.pop();if(hinted&&$('say').textContent===hinted){hinted='';say(quest)}else help1()};
+addEventListener('keydown',e=>{if(!keyFn||e.ctrlKey||e.metaKey||e.target.closest?.('#bar'))return;const k=e.key==='Enter'?'OK':e.key==='Backspace'?'del':/^\d$/.test(e.key)?e.key:'';if(k){e.preventDefault();keyFn(k)}});
+
+/* Attend la bonne réponse. Niveau facile : 4 choix. Sinon : pavé numérique. */
+function answer(v,id,wrong){let tries=0;return new Promise(res=>{const foot=$('foot'),end=()=>{keyFn=null;foot.onclick=null;foot.innerHTML='';res(!tries)};
+const bad=x=>{tries++;S.no();wrong(x,tries);if(tries>=3)say(`La réponse est ${v}. ${LV()?'Écris-la':'Touche-la'} pour continuer.`)};
+if(!LV()){foot.innerHTML=choices(v,4).map((x,i)=>`<button class="ans" style="animation-delay:${i*70}ms">${x}</button>`).join('');
+foot.onclick=e=>{const t=e.target;if(!t.classList.contains('ans'))return;if(+t.textContent===v)return end();t.classList.add('no');bad(+t.textContent)};return}
+let s='';foot.innerHTML=`<div id="pad">${['1','2','3','4','5','del','6','7','8','9','0','OK'].map(k=>`<button data-k="${k}"${k==='del'?' aria-label="Effacer"':''}${k==='OK'?' class="ok"':''}>${k==='del'?'<svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg>':k}</button>`).join('')}</div>`;
+const show=()=>{const b=document.querySelector('#eq .q');if(b)b.textContent=s||'?'};
+keyFn=k=>{if(id!==run){keyFn=null;return}if(k==='del')s=s.slice(0,-1);else if(k==='OK'){if(!s)return;if(+s===v)return end();const x=+s;s='';show();replay(document.querySelector('#eq .q'),'nope');return bad(x)}else if(s.length<3)s+=k;S.pop(+k||0);show()};
+foot.onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)keyFn(k)}})}
+function choices(v,n){const s=new Set([v]);for(const d of mix([1,-1,2,-2,3,-3,v>20?10:4]))if(v+d>0&&s.size<n)s.add(v+d);return mix(s)}
+async function eat(id,txt){say(txt||any(BRAVO));S.win();confetti(...mid($('eq')));noTally();allPens().forEach(p=>replay(p.firstChild,'jump'));await wait(900);if(id!==run)return;S.crunch();
+allPens().forEach(p=>p.querySelectorAll('.tray svg').forEach((f,i)=>f.animate([{transform:'none'},{transform:'scale(0) rotate(90deg)'}],{duration:220,delay:i*60,fill:'forwards'})));await wait(1300)}
+async function deal(f,b,id){const from=[innerWidth/2,innerHeight-50];await Promise.all(allPens().map(async(p,i)=>{await wait(i*90);if(id!==run)return;S.pop(i);await fly(food(f),from,mid(p.querySelector('.tray')),0,34);if(id===run)fill(p,f,b)}))}
+function counter(a,b,id,pl){let busy=false;return async()=>{if(busy)return;busy=true;noTally();const ps=allPens();say(`Compte de ${b} en ${b} avec les ${pl}.`);for(let i=0;i<a&&id===run&&ps[i]?.isConnected;i++){ps[i].insertAdjacentHTML('beforeend',`<div class="tally">${i<a-1?b*(i+1):'?'}</div>`);S.pop(i);replay(ps[i].firstChild,'hop');await wait(300)}busy=false}}
+
+async function level(){const id=++run,plan=PLAN[save.m],seen=new Set,q=plan.map(g=>{let t,n=0;do t=GEN[g]();while(seen.has(t.id)&&n++<40);seen.add(t.id);return{...t,g}}),missed=new Set,kinds=mix(Object.keys(K));let first=0;
+document.body.className='play';$('home').hidden=true;$('game').hidden=false;$('back').hidden=$('hint').hidden=false;$('meter').innerHTML=heart.repeat(N);
+for(let i=0;i<N;i++){$('meter').setAttribute('aria-label',`${i} défis sur ${N}`);const t=q[i];setEq('');hintFn=null;quest=hinted='';
+const ok=await t.f(t,kinds[i%kinds.length],id);if(id!==run)return;keyFn=null;
+if(ok)first++;else{missed.add(t.rev);const j=q.findIndex((x,j)=>j>i+1&&x.g===t.g);if(j>0&&/mul|div|bal/.test(t.g))q[j]=t}
+$('meter').children[i].classList.add('on')}
+hintFn=null;$('hint').hidden=true;finale(id,first,[...missed])}
+
+function fit(n){const g=10,W=$('stage').clientWidth-8,H=$('stage').clientHeight-6;let best=[0,1];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-g*(c-1))/c,(H-g*(r-1))/r/1.32,190);if(w>best[0])best=[w,c]}
+const h=$('herd');if(!h)return;h.style.cssText+=`;--w:${best[0]}px;--g:${g}px;grid-template-columns:repeat(${best[1]},var(--w))`}
+
+/* Multiplication, niveau facile : servir chaque animal puis donner le total */
+async function meal({a,b},k,id){const A=K[k];
+say(`${a} ${A.pl} ont faim. Touche chaque ${k} pour lui donner ${b} ${A.food}.`);
+$('stage').innerHTML=pensHTML(a,k,cols(b));$('foot').innerHTML=crate(A.food);fit(a);
+const pens=allPens();pens.forEach(p=>p.classList.add('todo'));let left=a;
+await new Promise(res=>{
+const serve=async p=>{if(!p||!p.classList.contains('todo'))return;p.classList.remove('todo');S.pop(a-left);left--;const last=!left,t=p.querySelector('.tray'),from=mid($('crate')),to=mid(t),s=p.clientWidth*.17;
+await Promise.all(Array.from({length:b},(_,i)=>fly(food(A.food),from,to,i*35,s)));fill(p,A.food,b);replay(p.firstChild,'hop');if(last)setTimeout(res,350)};
+const h=$('herd');pens.forEach(p=>p.onclick=()=>serve(p));
+h.style.touchAction='none';h.onpointerdown=e=>serve(e.target.closest('.pen'));
+h.onpointermove=e=>{if(e.buttons)serve(document.elementFromPoint(e.clientX,e.clientY)?.closest('.pen'))}});
+if(id!==run)return;
+quest='';say(`Combien de ${A.food} as-tu ${FEM.test(A.food)?'données':'donnés'} en tout ?`);setEq(`${a} × ${b} = <b class="q">?</b>`);
+hintFn=counter(a,b,id,A.pl);const ok=await answer(a*b,id,()=>{allPens().forEach(p=>replay(p.firstChild,'nope'));hintFn()});
+if(id!==run)return;setEq(`${a} × ${b} = <b>${a*b}</b>`);await eat(id);return ok}
+
+/* Multiplication, niveaux moyen et expert : petit problème, sans l'opération affichée */
+async function story({a,b,c},k,id){const A=K[k],v=a*b-c,f=A.food;
+const q=c?`${a} ${A.pl} mangent chacun ${b} ${f}. Tu en as déjà ${c} en réserve. Combien en faut-il encore ?`:`${a} ${A.pl} mangent chacun ${b} ${f}. Combien de ${f} faut-il préparer ?`;
+say(q);setEq(`<b class="q">?</b> ${f}`);$('stage').innerHTML=pensHTML(a,k);$('foot').innerHTML='';
+const op=`${a} × ${b}${c?` − ${c}`:''}`,help=b>10?()=>{setEq(`${op} = <b class="q">?</b>`);say(`Découpe ${b} : calcule ${a} × 10, puis ${a} × ${b-10}, et additionne.${c?` Puis enlève ${c}.`:''}`)}:()=>{setEq(`${op} = <b class="q">?</b>`);counter(a,b,id,A.pl)()};hintFn=help;
+const p=answer(v,id,(x,n)=>{help();if(n<3)say((x>v?'C’est trop. ':'Ce n’est pas assez. ')+q)});fit(a);const ok=await p;if(id!==run)return;
+setEq(`${op} = <b>${v}</b>`);say('Exact ! À table !');noTally();await deal(f,b,id);if(id!==run)return;await eat(id);return ok}
+
+/* Division : partager équitablement, avec ou sans reste */
+async function share({a,b,r},k,id){const A=K[k],f=A.food,T=a*b+r,eQ=`${T} ÷ ${a} = `;
+const q=`Partage ${T} ${f} entre ${a} ${A.pl}. Chacun doit en avoir autant${r?', et le plus possible':''}. Combien chacun ?`;
+say(q);setEq(eQ+'<b class="q">?</b>');$('stage').innerHTML=pensHTML(a,k);$('foot').innerHTML='';
+const h=()=>say(r?`Cherche dans la table de ${a} : quel résultat est juste avant ${T} ?`:`Cherche : ${a} fois combien font ${T} ?`);hintFn=h;
+const p=answer(b,id,(x,n)=>{allPens().forEach(p=>{if(x*a<T&&x<11)fill(p,f,x);else p.querySelector('.tray').innerHTML='';replay(p.firstChild,'nope')});if(n<3)say(x*a>T?`${x} chacun, il en faudrait ${x*a}. Tu n’en as que ${T}.`:`${x} chacun, cela fait ${x*a}. Il en reste ${T-x*a} : tu peux encore en donner !`)});fit(a);let ok=await p;if(id!==run)return;
+setEq(eQ+`<b>${b}</b>`);await deal(f,b,id);if(id!==run)return;
+if(r){quest='';say(`Chacun en a ${b}. Combien en reste-t-il dans la caisse ?`);setEq(`Reste <b class="q">?</b>`);hintFn=()=>say(`${a} × ${b} = ${a*b}. Combien manque-t-il pour aller à ${T} ?`);const o2=await answer(r,id,(x,n)=>{if(n<3)hintFn()});if(id!==run)return;ok=ok&&o2;setEq(`${T} = ${a} × ${b} + <b>${r}</b>`)}
+await eat(id);return ok}
+
+/* Division : combien de groupes ? */
+async function group({a,b},k,id){const A=K[k],f=A.food,T=a*b;
+const q=`Tu as ${T} ${f}. Chaque ${k} en mange ${b}. Combien de ${A.pl} peux-tu nourrir ?`.replace(/de (?=[éh]c)/,'d’');
+say(q);setEq(`${T} ÷ ${b} = <b class="q">?</b>`);$('stage').innerHTML=pensHTML(1,k);$('foot').innerHTML='';fill(allPens()[0],f,b);
+hintFn=()=>say(`Compte de ${b} en ${b} jusqu’à ${T}. Combien de bonds as-tu faits ?`);
+const p=answer(a,id,(x,n)=>{replay(allPens()[0].firstChild,'nope');if(n<3)say(`Pour ${x} ${x>1?A.pl:k}, il faut ${x*b} ${f}. Tu en as ${T}.`)});fit(1);const ok=await p;if(id!==run)return;
+setEq(`${T} ÷ ${b} = <b>${a}</b>`);$('stage').innerHTML=pensHTML(a,k);fit(a);allPens().forEach((p,i)=>{fill(p,f,b);p.style.animation=`pop .4s ${i*80}ms backwards`});await wait(a*80+400);if(id!==run)return;await eat(id);return ok}
+
+async function balloons(t,k,id){
+say('Éclate le ballon qui porte la bonne réponse !');setEq(t.q.replace('?','<b>?</b>'));$('foot').innerHTML='';const H=$('stage').clientHeight,sp=[9,7,5.5][LV()];
+const v=choices(t.v,5),n=v.length;$('stage').innerHTML=`<div class="cheer">${beast(k)}</div>`+v.map((x,i)=>`<button class="bal" data-v="${x}" style="left:${(i+.5)*100/n}%;--d:${sp+(i*7)%4*.6}s;--s:-${(i*3.7)%sp}s;--h:${H+60}px;--b:${(i%2)*30+10}%">${balloon(BC[i])}<span>${x}</span></button>`).join('');
+let ok=true;hintFn=()=>say(t.h);
+await new Promise(res=>document.querySelectorAll('.bal').forEach(e=>{const hit=()=>{if(e.dead)return;e.dead=1;const p=mid(e),good=+e.dataset.v===t.v;e.remove();S.knock();confetti(...p,good?50:8);if(good)res();else{ok=false;S.no();hintFn();replay(document.querySelector('.cheer svg'),'nope')}};e.onpointerdown=hit;e.onclick=hit}));
+if(id!==run)return;
+setEq(t.q.replace('?',`<b>${t.v}</b>`));S.win();say(any(BRAVO));document.querySelectorAll('.bal').forEach(e=>e.remove());replay(document.querySelector('.cheer svg'),'jump');await wait(1700);return ok}
+
+/* ---------- Géométrie ---------- */
+const footGeo=(k,btns)=>{$('foot').innerHTML=`<div class="pal">${beast(k)}</div>`+btns.map(([i,t,c])=>`<button id="${i}" class="${c||'soft'}">${t}</button>`).join('')};
+async function geoWin(id,txt){S.win();say(txt||any(GEO));confetti(innerWidth/2,innerHeight/2,50);const p=document.querySelector('.pal svg');if(p)replay(p,'jump');await wait(1900)}
+/* Mesure un polygone tracé sur le quadrillage (sommets alignés retirés) */
+function measure(P){let p=P.filter((b,i)=>{const a=P[(i+P.length-1)%P.length],c=P[(i+1)%P.length];return(b[0]-a[0])*(c[1]-b[1])!==(b[1]-a[1])*(c[0]-b[0])});const n=p.length;if(n<3)return null;
+const v=p.map((a,i)=>{const b=p[(i+1)%n];return[b[0]-a[0],b[1]-a[1]]}),s2=v.map(([x,y])=>x*x+y*y),s=s2.map(Math.sqrt);
+const side=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+const on=(a,b,c)=>!side(a,b,c)&&Math.min(a[0],b[0])<=c[0]&&c[0]<=Math.max(a[0],b[0])&&Math.min(a[1],b[1])<=c[1]&&c[1]<=Math.max(a[1],b[1]);
+let cross=false;for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(!i&&j===n-1)continue;const a=p[i],b=p[i+1],c=p[j],d=p[(j+1)%n];if(side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b))cross=true}
+const right=v.filter((a,i)=>{const b=v[(i+1)%n];return a[0]*b[0]+a[1]*b[1]===0}).length;
+return{n,s,cross,right,eq:s2.every(x=>x===s2[0]),rect:n===4&&right===4&&v.every(a=>!a[0]||!a[1]),tilt:v.every(a=>a[0]&&a[1]),per:s.reduce((x,y)=>x+y,0),area:Math.abs(p.reduce((z,a,i)=>{const b=p[(i+1)%n];return z+a[0]*b[1]-a[1]*b[0]},0))/2}}
+async function build(t,k,id){const C=10,Rw=6,U=60;let P=[],closed=false,tries=0;
+const how=' Touche les points pour poser les piquets, puis reviens au premier.';say(t.t+how);hintFn=()=>say(t.h);
+footGeo(k,[['undo','Annuler'],['wipe','Tout effacer']]);
+let g='';for(let y=0;y<=Rw;y++)g+=`<path d="M0 ${y*U}H${C*U}"/>`;for(let x=0;x<=C;x++)g+=`<path d="M${x*U} 0V${Rw*U}"/>`;
+let d='';for(let y=0;y<=Rw;y++)for(let x=0;x<=C;x++)d+=`<circle cx="${x*U}" cy="${y*U}" r="6"/>`;
+$('stage').innerHTML=`<svg id="grid" viewBox="-28 -28 ${C*U+56} ${Rw*U+56}" role="img" aria-label="Quadrillage de ${C} carreaux sur ${Rw}"><rect x="-28" y="-28" width="${C*U+56}" height="${Rw*U+56}" rx="26" fill="#2f8449"/><rect x="-28" y="-28" width="${C*U+56}" height="${Rw*U+48}" rx="26" fill="#7ccb7a"/><g stroke="#fff" stroke-opacity=".5" stroke-width="2">${g}</g><g id="ghost"></g><g id="fen"></g><g fill="#fff">${d}</g><g id="pos"></g></svg>`;
+const xy=p=>p.map(v=>v*U).join(' ');
+const draw=()=>{const l=P.map((p,i)=>(i?'L':'M')+xy(p)).join('')+(closed?'z':'');
+$('fen').innerHTML=P.length?`<path d="${l}" fill="${closed?'#ffd23f':'none'}" fill-opacity=".55" stroke="#6b3d1a" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="${l}" fill="none" stroke="#fff1d6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`:'';
+$('pos').innerHTML=P.map((p,i)=>`<circle cx="${p[0]*U}" cy="${p[1]*U}" r="${i?11:15}" fill="${i?'#fff1d6':'#e8452f'}" stroke="#6b3d1a" stroke-width="4"/>`).join('')};
+$('undo').onclick=()=>{S.pop();closed=false;P.pop();draw()};$('wipe').onclick=()=>{S.pop();closed=false;P=[];draw()};
+await new Promise(res=>{let won=false;$('grid').onpointerdown=e=>{if(won)return;const m=$('grid').getScreenCTM(),x=Math.round((e.clientX-m.e)/m.a/U),y=Math.round((e.clientY-m.f)/m.d/U);if(x<0||y<0||x>C||y>Rw)return;
+if(closed){closed=false;P=[]}
+const at=P.findIndex(p=>p[0]===x&&p[1]===y);if(at===0&&P.length>2)closed=true;else if(at>=0)return;else{P.push([x,y]);S.pop(P.length)}
+draw();if(!closed)return;const m2=measure(P);
+if(m2&&!m2.cross&&t.ok(m2)){won=true;$('undo').disabled=$('wipe').disabled=true;return res()}
+tries++;S.no();replay($('grid'),'nope');const fr=n=>String(Math.round(n*10)/10).replace('.',',');
+say(!m2||m2.cross?'Ta clôture se croise. Recommence en faisant le tour.':m2.rect?`Ton rectangle mesure ${fr(Math.max(...m2.s))} sur ${fr(Math.min(...m2.s))} : son tour fait ${fr(m2.per)} carreaux. ${t.t}`:`Ta figure a ${m2.n} côtés et ${m2.right||'aucun'} angle${m2.right>1?'s':''} droit${m2.right>1?'s':''}. ${t.t}`);if(tries===2)help1();
+if(tries>=3)$('ghost').innerHTML=`<path d="M${t.sol.map(xy).join('L')}z" fill="none" stroke="#e8452f" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>`}});
+if(id!==run)return;const m=measure(P);await geoWin(id,`Bravo ! Ton enclos a ${m.n} côtés et ${m.right||'aucun'} angle${m.right>1?'s':''} droit${m.right>1?'s':''}.`);return!tries}
+
+async function sym(t,k,id){const l=LV(),hor=l===2&&R(2)>0,h=[3,4,4][l],o=[4,5,6][l],n=[4,7,10][l],C=hor?o:2*h,W=hor?2*h:o,col=l===2?2:1;
+const src=new Map;/* motif : on part de l'axe et on s'étend de proche en proche */
+const near=(a,b)=>hor?b*C+(h-1-a):(b*C)+(h-1-a);const cell=(a,b)=>hor?(h-1-a)*C+b:near(a,b),twin=(a,b)=>hor?(h+a)*C+b:b*C+h+a;
+const S0=[[0,R(o)]];while(S0.length<n){const [a,b]=any(S0),[x,y]=any([[a+1,b],[a-1,b],[a,b+1],[a,b-1]]);if(x>=0&&x<h&&y>=0&&y<o&&!S0.some(s=>s[0]===x&&s[1]===y))S0.push([x,y])}
+const want=new Map;S0.forEach(([a,b])=>{const c=1+R(col);src.set(cell(a,b),c);want.set(twin(a,b),c)});
+const q=`Termine le tapis ${des(k).replace('de ','du ').replace('d’h','du h').replace('d’é','de l’é')} : la ligne rouge est l’axe de symétrie.`+(col>1?' Touche deux fois pour la deuxième couleur.':'');say(q);
+hintFn=()=>say('Imagine que tu plies le tapis sur la ligne rouge. Chaque case colorée doit tomber sur sa jumelle, à la même distance de la ligne.');
+footGeo(k,[['ok','Vérifier','big']]);
+$('stage').innerHTML=`<div id="rug" class="${hor?'hor':'ver'}" data-c="${C}" data-r="${W}">${Array.from({length:C*W},(_,i)=>{const mine=hor?i>=C*h:i%C>=h;return `<button data-i="${i}" data-v="${src.get(i)||0}" ${mine?`aria-label="Ligne ${Math.floor(i/C)+1}, colonne ${i%C+1}"`:'disabled'}></button>`}).join('')}</div>`;fitRug();
+const cells=[...$('rug').children],mine=cells.filter(c=>!c.disabled);let tries=0;
+$('rug').onclick=e=>{const c=e.target;if(c.dataset.i&&!c.disabled){c.dataset.v=(+c.dataset.v+1)%(col+1);c.className='';S.pop(+c.dataset.v*3)}};
+await new Promise(res=>{$('ok').onclick=()=>{const bad=mine.filter(c=>+c.dataset.v!==(want.get(+c.dataset.i)||0));if(!bad.length){$('ok').disabled=true;return res()}
+tries++;S.no();const wrong=bad.filter(c=>+c.dataset.v);wrong.forEach(c=>replay(c,'bad'));say(wrong.length?`Regarde les cases qui bougent : ${wrong.length>1?'elles ne sont':'elle n’est'} pas à la bonne place.`:`C’est bien parti ! Il manque encore ${bad.length} case${bad.length>1?'s':''}.`);
+if(tries>=3)bad.forEach(c=>{if(want.has(+c.dataset.i))c.classList.add('clue')})}});
+if(id!==run)return;$('rug').onclick=null;cells.forEach((c,i)=>{if(+c.dataset.v)c.style.animation=`pop .4s ${(i%C+Math.floor(i/C))*45}ms backwards`});await geoWin(id,'Parfaitement symétrique !');return!tries}
+function fitRug(){const r=$('rug');if(!r)return;const C=+r.dataset.c,W=+r.dataset.r,s=Math.floor(Math.min(($('stage').clientWidth-24)/C,($('stage').clientHeight-24)/W,74));r.style.gridTemplateColumns=`repeat(${C},${s}px)`;r.style.gridAutoRows=s+'px'}
+
+const reg=n=>Array.from({length:n},(_,i)=>[50+42*Math.cos(i*2*Math.PI/n),50+42*Math.sin(i*2*Math.PI/n)].map(v=>v.toFixed(2)).join()).join(' ');
+/* c côtés, r angle droit, e côtés égaux, s axe de symétrie */
+const SH=[{n:'Carré',p:'20,20 80,20 80,80 20,80',c:4,r:1,e:1,s:1},{n:'Rectangle',p:'10,28 90,28 90,72 10,72',c:4,r:1,s:1},{n:'Losange',p:'50,6 76,50 50,94 24,50',c:4,e:1,s:1},{n:'Triangle rectangle',p:'14,20 14,80 88,80',c:3,r:1},{n:'Triangle équilatéral',p:reg(3),c:3,e:1,s:1},{n:'Trapèze rectangle',p:'16,22 52,22 88,78 16,78',c:4,r:1},{n:'Parallélogramme',p:'30,30 98,30 70,70 2,70',c:4},{n:'Pentagone',p:reg(5),c:5,e:1,s:1},{n:'Hexagone',p:reg(6),c:6,e:1,s:1},{n:'Cercle',x:'<circle cx="50" cy="50" r="38"/>',c:0,s:1},{n:'Ovale',x:'<ellipse cx="50" cy="50" rx="44" ry="27"/>',c:0,s:1},{n:'Triangle quelconque',p:'8,72 92,80 34,22',c:3}];
+const ASK=[{t:'tous les biscuits à 4 côtés',ok:s=>s.c===4,h:'Suis le bord avec ton doigt et compte les côtés.'},{t:'tous les biscuits en triangle',ok:s=>s.c===3,h:'Un triangle a 3 côtés, même s’il est penché.'},{t:'tous les biscuits qui sont des polygones',ok:s=>s.c>0,h:'Un polygone a seulement des côtés bien droits, sans arrondi.'},
+{t:'tous les biscuits qui ont au moins un angle droit',ok:s=>s.r,h:'Un angle droit, c’est comme le coin d’une feuille, même quand il est penché.'},{t:'tous les quadrilatères',ok:s=>s.c===4,h:'Un quadrilatère est une figure à 4 côtés.'},{t:'tous les quadrilatères aux 4 côtés de même longueur',ok:s=>s.c===4&&s.e,h:'Compare la longueur des 4 côtés : sont-ils tous pareils ?'},
+{t:'tous les biscuits qui ont au moins un axe de symétrie',ok:s=>s.s,h:'Peux-tu plier le biscuit pour que les deux moitiés se recouvrent exactement ?'},{t:'les quadrilatères qui ont au moins un angle droit',ok:s=>s.c===4&&s.r,h:'Il faut les deux à la fois : 4 côtés, et un coin de feuille.'},{t:'les polygones qui n’ont aucun angle droit',ok:s=>s.c&&!s.r,h:'Écarte d’abord les figures arrondies, puis celles qui ont un coin de feuille.'}];
+async function shapes(t,k,id){const n=LV()?8:6;let L,g;do{L=mix(SH).slice(0,n);g=L.filter(t.ok).length}while(g<2||g>n-2);
+say(`Le ${k} veut ${t.t}. Touche-les, puis vérifie.`.replace('Le é','L’é'));hintFn=()=>say(t.h);footGeo(k,[['ok','Vérifier','big']]);
+$('stage').innerHTML=`<div id="cook">${L.map((s,i)=>{const r=any([0,20,45,70,110,160,200,250,310]);return `<button aria-pressed="false" aria-label="Biscuit ${i+1}"><svg viewBox="-6 -6 112 112"><g transform="rotate(${r} 50 50)" fill="#e9a94f" stroke="#a8641f" stroke-width="5" stroke-linejoin="round">${s.x||`<polygon points="${s.p}"/>`}</g></svg><span></span></button>`}).join('')}</div>`;fitCook();
+const B=[...$('cook').children];let tries=0;$('cook').onclick=e=>{const b=e.target.closest('button');if(b){b.className='';b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');S.pop(2)}};
+await new Promise(res=>{$('ok').onclick=()=>{const on=B.map(b=>b.getAttribute('aria-pressed')==='true'),extra=B.filter((b,i)=>on[i]&&!t.ok(L[i])),miss=B.filter((b,i)=>!on[i]&&t.ok(L[i]));if(!extra.length&&!miss.length){$('ok').disabled=true;return res()}
+tries++;S.no();extra.forEach(b=>replay(b,'bad'));say((extra.length?`${extra.length} biscuit${extra.length>1?'s':''} en trop. `:`Il en manque ${miss.length}. `)+`Cherche ${t.t}.`);if(tries===2)help1();if(tries>=3)miss.forEach(b=>b.classList.add('clue'))}});
+if(id!==run)return;$('cook').onclick=null;B.forEach((b,i)=>{b.className='';b.lastChild.textContent=L[i].n;if(t.ok(L[i]))replay(b.firstChild,'hop')});await geoWin(id);await wait(1300);return!tries}
+function fitCook(){const c=$('cook');if(!c)return;const n=c.children.length,W=$('stage').clientWidth-8,H=$('stage').clientHeight-8;let b=[0,1];for(let k=2;k<=n;k++){const r=Math.ceil(n/k),w=Math.min((W-10*(k-1))/k,(H-10*(r-1))/r-26,190);if(w>b[0])b=[w,k]}c.style.gridTemplateColumns=`repeat(${b[1]},${b[0]}px)`;c.style.setProperty('--s',b[0]+'px')}
+
+const NAMES=['Noisette','Pompon','Biscuit','Filou','Plume','Moka','Réglisse','Choupette','Tournesol','Câlin','Zébulon','Myrtille','Pistache','Grelot','Cannelle','Pirouette'];
+async function finale(id,first,missed){const have=new Set(save.folk.map(f=>f.k)),fresh=Object.keys(K).filter(k=>!have.has(k)),k=(fresh.length?mix(fresh):mix(Object.keys(K)))[0];
+$('meter').setAttribute('aria-label',`${N} défis sur ${N}`);$('foot').innerHTML='';$('foot').onclick=null;$('eq').innerHTML='';$('say').textContent='Tous les défis sont réussis ! Une caisse vient d’arriver. Tape dessus pour l’ouvrir.';
+$('stage').innerHTML=`<div id="fin"><button class="box" aria-label="Caisse mystère">${gift}</button></div>`;const box=document.querySelector('.box');S.party();
+await new Promise(res=>{let n=0;box.onclick=()=>{S.knock();replay(box,'r');$('lid').style.transform=`translateY(${-6*++n}px) rotate(${-2*n}deg)`;if(n===3){box.onclick=null;setTimeout(res,350)}}});
+if(id!==run)return;confetti(...mid(box),80);S.party();
+const used=new Set(save.folk.map(f=>f.n)),free=NAMES.filter(n=>!used.has(n)),opts=mix(free.length>2?free:NAMES).slice(0,3);
+$('say').textContent=`Un ${k} rejoint ton refuge ! Comment s’appelle-t-il ?`;
+$('fin').innerHTML=`<div class="star" style="animation:pop .6s">${beast(k)}</div><div class="names">${opts.map(n=>`<button>${n}</button>`).join('')}</div>`;replay(document.querySelector('.star svg'),'jump');
+const name=await new Promise(res=>document.querySelector('.names').onclick=e=>{if(e.target.tagName==='BUTTON')res(e.target.textContent)});
+if(id!==run)return;save.folk.push({k,n:name});keep();S.win();confetti(...mid($('fin')));
+$('say').textContent=`Bienvenue ${name} ! ${first} bonne${first>1?'s':''} réponse${first>1?'s':''} du premier coup sur ${N}.`+(missed.length?` À revoir : ${missed.slice(0,3).join(' ; ')}.`:'');
+document.querySelector('.names').innerHTML='';$('foot').innerHTML='<button class="big">Voir mon refuge</button>';$('foot').firstChild.onclick=home}
+addEventListener('resize',()=>{const h=$('herd');if(h)fit(h.children.length);fitRug();fitCook()});
+showSnd();home();
+}
+</script></body></html>
